@@ -182,7 +182,8 @@ for _name, _cpl in _STEP3_COUPLING.items():
 import json as _json
 import os as _os
 
-_OVERRIDE_PATH = _os.path.join("results", "anytime_tuned_params.json")
+# 環境変数 CIM_PARAMS_FILE があればそちらを読む(例: 1500 周回で調整し直した値)
+_OVERRIDE_PATH = _os.environ.get("CIM_PARAMS_FILE") or _os.path.join("results", "anytime_tuned_params.json")
 
 
 def load_overrides():
@@ -192,6 +193,8 @@ def load_overrides():
     tuned 値を反映する。読めなければ無視。
     """
     if not _os.path.exists(_OVERRIDE_PATH):
+        if _os.environ.get("CIM_PARAMS_FILE"):
+            raise FileNotFoundError(f"CIM_PARAMS_FILE not found: {_OVERRIDE_PATH}")
         return
     try:
         with open(_OVERRIDE_PATH, "r", encoding="utf-8") as f:

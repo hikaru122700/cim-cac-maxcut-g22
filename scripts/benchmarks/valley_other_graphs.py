@@ -39,7 +39,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from modules.SA import simulate_sa_warm  # noqa: E402
-from scripts.benchmarks.algo_registry import load_context, run_cim  # noqa: E402
+from scripts.benchmarks.algo_registry import PARAMS, load_context, run_cim  # noqa: E402
 from scripts.benchmarks.bks_set_distance import canonical, dist_matrix  # noqa: E402
 from scripts.benchmarks.eigvec_valley import top_eigvecs  # noqa: E402
 
@@ -266,12 +266,25 @@ def load_reuse(ctx, run: Path, pools: int, log: Callable[[str], None]) -> tuple[
     return z["refs"], res, {"ref_final_cut": z["ref_final_cut"], "refs": z["refs"]}, cim
 
 
+def load_refs(ctx, run: Path, log: Callable[[str], None]) -> tuple[np.ndarray, dict, dict]:
+    """前の run の参照解だけを読む(参照解は長い SA の結果で、CIM の設定によらない)。"""
+    meta = json.loads((run / "summary.json").read_text(encoding="utf-8"))
+    if meta["meta"]["graph"] != ctx.name:
+        raise ValueError(f"{run} is not a {ctx.name} run")
+    z = np.load(run / "raw.npz")
+    if ctx.score(z["refs"]).max() != meta["results"]["ref"]["best_cut"]:
+        raise RuntimeError("reused refs do not rescore to the recorded best cut")
+    log(f"reused refs ({len(z['refs'])}) from {run}")
+    res = {**meta["results"]["ref"], "reused_from": str(run.resolve().relative_to(ROOT))}
+    return z["refs"], res, {"ref_final_cut": z["ref_final_cut"], "refs": z["refs"]}
+
+
 def make_out_dir(args) -> Path:
     kind_root = ROOT / "results" / date.today().isoformat() / EXPERIMENT_KIND
     kind_root.mkdir(parents=True, exist_ok=True)
     nums = [int(p.name.split("_", 1)[0][1:]) for p in kind_root.iterdir()
             if p.is_dir() and p.name.split("_", 1)[0][1:].isdigit()]
-    name = (f"v{max(nums, default=0) + 1}_{args.graph}_P{args.pools}_ref{args.ref_runs}_B{args.runs_per_d}_T{args.t_start:g}".replace(".", "p")
+    name = (f"v{max(nums, default=0) + 1}_{args.graph}_P{args.pools}_ref{args.ref_runs}_B{args.runs_per_d}_T{args.t_start:g}_R{args.cim_rounds}".replace(".", "p")
             + (f"_{args.tag}" if args.tag else ""))
     out = kind_root / name
     out.mkdir(parents=True)
@@ -279,7 +292,7 @@ def make_out_dir(args) -> Path:
 
 
 def main() -> None:
-    global T_START
+    global T_START, CIM_ROUNDS
     ap = argparse.ArgumentParser()
     ap.add_argument("--graph", required=True, choices=GRAPHS)
     ap.add_argument("--pools", type=int, default=100)
@@ -289,8 +302,16 @@ def main() -> None:
     ap.add_argument("--t-start", type=float, default=T_START,
                     help="SA の開始温度(G22 は 2.0。疎な問題では 2.0 だと開始解を忘れるので下げる)")
     ap.add_argument("--reuse", default="", help="参照解と CIM の解を、前の run(同じ問題)の raw.npz から使う")
+    ap.add_argument("--reuse-refs", default="", help="参照解だけを前の run から使い、CIM は回し直す")
+    ap.add_argument("--cim-rounds", type=int, default=CIM_ROUNDS,
+                    help="CIM の周回数(パラメータを最適化したときの周回数にそろえる)")
     ap.add_argument("--tag", default="")
     args = ap.parse_args()
+    if args.reuse and args.reuse_refs:
+        ap.error("--reuse and --reuse-refs are exclusive")
+    if not 100 <= args.cim_rounds <= 100000:
+        ap.error("cim-rounds must be in [100, 100000]")
+    CIM_ROUNDS = args.cim_rounds
     if not 0 < args.t_start <= 100:
         ap.error("t-start must be in (0, 100]")
     T_START = args.t_start
@@ -310,8 +331,12 @@ def main() -> None:
     t_all = time.perf_counter()
     vals, vecs = top_eigvecs(ctx.J_cim, k=3)
     log(f"{ctx.name}: n={ctx.n} edges={len(ctx.edges)} BKS={ctx.bks}; top eigenvalues {np.round(vals, 4).tolist()}")
+    log(f"CIM: {CIM_ROUNDS} rounds, params {PARAMS[ctx.name]['CIM']} (file {os.environ.get('CIM_PARAMS_FILE', 'default')})")
     if args.reuse:
         refs, r_res, r_arr, cim = load_reuse(ctx, Path(args.reuse), args.pools, log)
+    elif args.reuse_refs:
+        refs, r_res, r_arr = load_refs(ctx, Path(args.reuse_refs), log)
+        cim = part_cim(ctx, args.pools, log)
     else:
         refs, r_res, r_arr = part_ref(ctx, args.ref_runs, args.batch, log)
         cim = part_cim(ctx, args.pools, log)
@@ -320,7 +345,9 @@ def main() -> None:
     c_res, c_arr = part_c(ctx, refs, vecs, {**cim, **s_arr}, args.runs_per_d, args.batch, log)
     summary = {"meta": {"graph": ctx.name, "n": ctx.n, "edges": len(ctx.edges), "literature_bks": float(ctx.bks),
                         "sweeps": SWEEPS, "t_start": T_START, "t_end": T_END, "ref_sweeps": REF_SWEEPS,
-                        "cim_rounds": CIM_ROUNDS, "cim_k": CIM_K, "cim_top": CIM_TOP, "pools": args.pools,
+                        "cim_rounds": CIM_ROUNDS, "cim_params": PARAMS[ctx.name]["CIM"],
+                        "cim_params_file": os.environ.get("CIM_PARAMS_FILE", "results/anytime_tuned_params.json"),
+                        "cim_k": CIM_K, "cim_top": CIM_TOP, "pools": args.pools,
                         "valley_edge": VALLEY_EDGE, "eigenvalues": vals.tolist(), "seed_base": SEED_BASE,
                         "graph_offset": GRAPH_OFFSET[ctx.name], "threads": int(os.environ["NUMBA_NUM_THREADS"]),
                         "elapsed_s": round(time.perf_counter() - t_all, 1)},

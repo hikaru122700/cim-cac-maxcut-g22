@@ -32,7 +32,7 @@ from modules.PT_ICM import simulate_pticm_batch
 from modules.GA import simulate_ga_batch
 from scripts.benchmarks.algo_registry import load_context, PARAMS
 
-OVERRIDE_PATH = os.path.join("results", "anytime_tuned_params.json")
+OVERRIDE_PATH = os.path.join("results", "anytime_tuned_params.json")  # --out で別ファイルにできる
 
 
 def _load_override():
@@ -43,12 +43,12 @@ def _load_override():
 
 
 def _save_override(ov):
-    os.makedirs("results", exist_ok=True)
+    os.makedirs(os.path.dirname(OVERRIDE_PATH) or ".", exist_ok=True)
     with open(OVERRIDE_PATH, "w", encoding="utf-8") as f:
         json.dump(ov, f, ensure_ascii=False, indent=1)
 
 
-def tune_cim(ctx, budget, num_trials, n_trials, seed=0):
+def tune_cim(ctx, budget, num_trials, n_trials, seed=0, warm=None):
     seeds = np.arange(num_trials, dtype=np.int64)
 
     def objective(tr):
@@ -70,8 +70,13 @@ def tune_cim(ctx, budget, num_trials, n_trials, seed=0):
 
     study = optuna.create_study(direction="maximize",
                                 sampler=optuna.samplers.TPESampler(seed=seed))
+    if warm:  # 今の値を最初の試行に入れる(調整し直しても今の値より悪くならない)
+        study.enqueue_trial({"kappa": warm["kappa"], "L": warm["L"], "gamma": warm["gamma"],
+                             "loss_dB": -10.0 * np.log10(warm["eta"]), "dP_per_round": warm["dP_per_round"],
+                             "abs_coupling": abs(warm["coupling"])})
     study.optimize(objective, n_trials=n_trials, show_progress_bar=False)
     bp = study.best_params
+    print(f"[tune] first trial (warm start) mean = {study.trials[0].value:.1f}" if warm else "", flush=True)
     out = dict(
         kappa=bp["kappa"], L=bp["L"], gamma=bp["gamma"],
         eta=10.0 ** (-bp["loss_dB"] / 10.0), bandwidth=1.0e9,
@@ -231,7 +236,13 @@ def main():
     ap.add_argument("--trials", type=int, default=50)
     ap.add_argument("--budget", type=int, default=None)
     ap.add_argument("--num-trials", type=int, default=8)
+    ap.add_argument("--warm-start", action="store_true", help="CIM のみ: 今の値を最初の試行に入れる")
+    ap.add_argument("--out", default="",
+                    help="書き込む先(既定 results/anytime_tuned_params.json)。既存ファイルを上書きしたくないときに使う")
     args = ap.parse_args()
+    global OVERRIDE_PATH
+    if args.out:
+        OVERRIDE_PATH = args.out
 
     optuna.logging.set_verbosity(optuna.logging.WARNING)
     ctx = load_context(args.dataset)
@@ -240,7 +251,10 @@ def main():
     print(f"[tune] {args.dataset}/{args.algo} budget={budget} "
           f"num_trials={args.num_trials} optuna_trials={args.trials}", flush=True)
 
-    best, val = tune_fn(ctx, budget, args.num_trials, args.trials)
+    if args.warm_start and args.algo == "CIM":
+        best, val = tune_fn(ctx, budget, args.num_trials, args.trials, warm=PARAMS[args.dataset]["CIM"])
+    else:
+        best, val = tune_fn(ctx, budget, args.num_trials, args.trials)
 
     print(f"[tune] best mean weighted cut = {val:.1f} (bks={ctx.bks}, "
           f"gap_mean={ctx.bks - val:.1f})", flush=True)

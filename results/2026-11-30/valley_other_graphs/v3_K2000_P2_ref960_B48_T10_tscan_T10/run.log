@@ -1,0 +1,14 @@
+K2000: n=2000 edges=1999000 BKS=33337; top eigenvalues [2.0438, 2.0178, 2.0153]
+reused refs (1) and CIM solutions from results\2026-11-30\valley_other_graphs\v1_K2000_P2_ref24_B24_T20_smoke_T20
+S: SA from 32 CIM / random starts (9s): gap 0.6384% vs 1.7916%; start d median CIM 0.386 (raw 0.454), final d median CIM 0.379 random 0.441
+B2 d=0.00: final 0.0000% ± 0.0000, final d median 0.000 (5s)
+B2 d=0.05: final 0.1113% ± 0.0302, final d median 0.047 (5s)
+B2 d=0.10: final 0.1070% ± 0.0300, final d median 0.031 (5s)
+B2 d=0.20: final 0.1511% ± 0.0338, final d median 0.067 (5s)
+B2 d=0.30: final 0.2985% ± 0.0696, final d median 0.095 (5s)
+B2 d=0.40: final 1.1137% ± 0.1617, final d median 0.276 (6s)
+B2 d=0.50: final 1.9502% ± 0.1601, final d median 0.434 (5s)
+C2 sign(u1): start d 0.338 -> final 0.9847% (5s)
+C2 sign(u2): start d 0.491 -> final 1.2754% (5s)
+C1: refs ov1 0.325 ov2 0.017; CIM ov1 0.334 ov2 0.101; SA-after near/far AUC nan
+saved: C:\Users\owner\igarashi\cim-cac-maxcut-g22\results\2026-11-30\valley_other_graphs\v3_K2000_P2_ref960_B48_T10_tscan_T10 (59s)

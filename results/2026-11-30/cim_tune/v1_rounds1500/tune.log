@@ -1,0 +1,15 @@
+[tune] G55/CIM budget=1500 num_trials=8 optuna_trials=300
+[tune] first trial (warm start) mean = 10177.9
+[tune] best mean weighted cut = 10188.6 (bks=10299, gap_mean=110.4)
+[tune] best params: {
+[tune] saved → results/2026-11-30/cim_tune/v1_rounds1500/params.json
+[tune] G70/CIM budget=1500 num_trials=8 optuna_trials=300
+[tune] first trial (warm start) mean = 9471.5
+[tune] best mean weighted cut = 9486.1 (bks=9591, gap_mean=104.9)
+[tune] best params: {
+[tune] saved → results/2026-11-30/cim_tune/v1_rounds1500/params.json
+[tune] K2000/CIM budget=1500 num_trials=8 optuna_trials=100
+[tune] first trial (warm start) mean = 32341.8
+[tune] best mean weighted cut = 33032.5 (bks=33337, gap_mean=304.5)
+[tune] best params: {
+[tune] saved → results/2026-11-30/cim_tune/v1_rounds1500/params.json

@@ -1,0 +1,10 @@
+G55: n=5000, refs 1 (best cut 10295.0, BKS 10299) from results/2026-11-16/valley_other_graphs/v4_G55_P100_ref960_B1600_T0p5
+slow x1: rounds 2400, dP 2.520e-05, 10 pools (173s)
+  top16: d median 0.348, d<0.3 13.1%, gap 0.868% | raw: d median 0.397
+slow x2: rounds 4800, dP 1.260e-05, 10 pools (344s)
+  top16: d median 0.369, d<0.3 4.4%, gap 0.888% | raw: d median 0.384
+slow x4: rounds 9600, dP 6.301e-06, 10 pools (678s)
+  top16: d median 0.373, d<0.3 0.0%, gap 0.934% | raw: d median 0.379
+slow x8: rounds 19200, dP 3.150e-06, 10 pools (1361s)
+  top16: d median 0.444, d<0.3 0.0%, gap 0.964% | raw: d median 0.463
+saved: C:\Users\owner\igarashi\cim-cac-maxcut-g22\results\2026-11-30\cim_pump_valley\v1_G55_P10_slow1-2-4-8
