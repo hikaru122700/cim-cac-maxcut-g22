@@ -2,8 +2,10 @@
 
   python scripts/plotting/plot_other_graphs_r1500.py
 
-入力:results/2026-11-30/valley_other_graphs/v6〜v9_*_R1500、cim_pump_valley/v4・v5_*_R1500_*
-出力:results/<今日>/plot_other_graphs_r1500/v{N}_slide/{valley,sa_gap,slow}.png
+入力:results/2026-11-30/valley_other_graphs/v6〜v9_*_R1500、cim_pump_valley/v4・v5_*_R1500_*、
+      results/2026-12-01/neighborhood_radius/v2〜v5(問題ごとの近傍の半径)
+出力:results/<今日>/plot_other_graphs_r1500/v{N}_slide/{valley,radius,sa_gap,slow}.png
+  valley.png は問題ごとの半径で数えた近傍内の割合(G22 の 0.3 を流用しない)
 """
 
 from __future__ import annotations
@@ -23,6 +25,9 @@ VALLEY = ROOT / "results" / "2026-11-30" / "valley_other_graphs"
 PUMP = ROOT / "results" / "2026-11-30" / "cim_pump_valley"
 RUNS = {"G22": "v6_G22_P100_ref960_B1600_T2_R1500", "G55": "v7_G55_P100_ref960_B1600_T0p5_R1500",
         "G70": "v8_G70_P100_ref960_B1600_T0p5_R1500", "K2000": "v9_K2000_P6_ref96_B400_T10_R1500"}
+RADIUS = ROOT / "results" / "2026-12-01" / "neighborhood_radius"
+RADIUS_RUNS = {"G22": "v2_G22_runs1600", "G55": "v3_G55_runs1600", "G70": "v4_G70_runs1600",
+               "K2000": "v5_K2000_runs400"}
 PUMP_RUNS = {"G55": "v4_G55_P10_R1500_slow1-2-4-8", "G70": "v5_G70_P10_R1500_slow1-2-4-8"}
 RED, GRAY, BLACK = "#FF0000", "#9a9a9a", "#000000"
 
@@ -52,8 +57,10 @@ def style(ax) -> None:
 
 
 def plot_valley(out: Path) -> None:
-    names = list(RUNS)
-    vals = [100 * load(VALLEY / RUNS[g])["results"]["starts"]["cim_start"]["in_valley"]["0.3"] for g in names]
+    """CIM の上位の解のうち、その問題の近傍の半径より内側にある割合。"""
+    names = list(RADIUS_RUNS)
+    sums = [load(RADIUS / RADIUS_RUNS[g]) for g in names]
+    vals = [100 * s["cim"]["share_in_radius"] for s in sums]
     fig, ax = plt.subplots(figsize=(6, 4.6))
     bars = ax.bar(names, vals, color=[RED if g == "G22" else GRAY for g in names], width=0.6)
     for b, v in zip(bars, vals):
@@ -63,6 +70,31 @@ def plot_valley(out: Path) -> None:
     style(ax)
     fig.tight_layout()
     fig.savefig(out / "valley.png", dpi=200)
+    plt.close(fig)
+
+
+def plot_radius(out: Path) -> None:
+    """最良解を d 崩して SA:最終解の距離の中央値(d = 0.05 のときを 1 とする)。1.1 倍までが近傍。"""
+    fig, ax = plt.subplots(figsize=(6, 4.6))
+    colors = {"G22": RED, "G55": GRAY, "G70": BLACK, "K2000": "#5a5a5a"}
+    styles = {"G22": "o-", "G55": "s-", "G70": "^-", "K2000": "D--"}
+    for g, run in RADIUS_RUNS.items():
+        s = load(RADIUS / run)
+        ds = [float(k) for k in s["b2"]]
+        base = s["b2"]["0.050"]["final_d"]["median"]
+        ratio = [v["final_d"]["median"] / base for v in s["b2"].values()]
+        ax.plot(ds, ratio, styles[g], color=colors[g], lw=2, ms=6)
+        i = max(k for k, r in enumerate(ratio) if r <= 4.2)      # 枠内の最後の点の横に名前を書く
+        ax.text(ds[i] + 0.012, ratio[i], g, color=colors[g], fontsize=20, va="center")
+    ax.axhline(1.1, color=RED, ls="--", lw=2)
+    ax.text(0.05, 1.12, "1.1 倍", color=RED, fontsize=20, va="bottom")
+    ax.set_xlim(0.03, 0.47)
+    ax.set_ylim(0.8, 4.4)
+    ax.set_xlabel("開始解の距離 d")
+    ax.set_ylabel("最終解の距離の比")
+    style(ax)
+    fig.tight_layout()
+    fig.savefig(out / "radius.png", dpi=200)
     plt.close(fig)
 
 
@@ -99,13 +131,15 @@ def plot_slow(out: Path) -> None:
         d = [res[k]["top"]["d"]["median"] for k in ks]
         ax.plot(rounds, d, "o-", color=color, lw=2.5, ms=9)
         ax.text(rounds[-1] * 1.08, d[-1], g, color=color, fontsize=22, va="center")
-    ax.axhline(0.3, color=RED, ls="--", lw=2)
-    ax.text(1500, 0.305, "d = 0.3", color=RED, fontsize=16, va="bottom")
+    for g, color in (("G55", RED), ("G70", BLACK)):       # 問題ごとの近傍の半径
+        r = load(RADIUS / RADIUS_RUNS[g])["radius"]
+        ax.axhline(r, color=color, ls="--", lw=2)
+        ax.text(1500, r + 0.005, f"{g} の半径 {r:g}", color=color, fontsize=20, va="bottom")
     ax.set_xscale("log", base=2)
     ax.set_xticks([1500, 3000, 6000, 12000], ["1500", "3000", "6000", "12000"])
     ax.minorticks_off()
     ax.set_xlim(1200, 20000)
-    ax.set_ylim(0.25, 0.5)
+    ax.set_ylim(0.1, 0.5)
     ax.set_xlabel("周回数")
     ax.set_ylabel("最良解との距離 d")
     style(ax)
@@ -117,6 +151,7 @@ def plot_slow(out: Path) -> None:
 def main() -> None:
     out = out_dir()
     plot_valley(out)
+    plot_radius(out)
     plot_sa_gap(out)
     plot_slow(out)
     print(out)
