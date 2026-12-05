@@ -41,8 +41,13 @@ from modules.GA import _build_csr as _ga_build_csr, _cut_batch as _ga_cut_batch
 # ============================================================
 #  データセット定義(BKS = 既知ベスト)
 # ============================================================
+# BKS の出典(2026-12-05 に確認):
+#   G22 13359・G55 10299・G70 9591:Ma & Hao, Ann. Oper. Res. 248 (2017) 365–403 の Table 5 の
+#     fpre 列(既存手法が報告した最良値。並列 GES:Shylo, Glover, Sergienko, Cybern. Syst. Anal. 51 (2015) 16–24 を含む)
+#   K2000 33337:Goto et al., Sci. Adv. 7 (2021) eabe7953 の Results(2000 スピン全結合の節)、推定の最良値
+#   G70 は 9595 を報告する文献もある(arXiv:2307.00783 として二次引用、査読付きかは未確認)
 DATASETS = {
-    "G22":   {"path": "input/G22.txt",   "bks": 13359, "weighted": False},
+    "G22":  {"path": "input/G22.txt",   "bks": 13359, "weighted": False},
     "K2000": {"path": "input/K2000.txt", "bks": 33337, "weighted": True},
     "G55":   {"path": "input/G55.txt",   "bks": 10299, "weighted": False},
     "G70":   {"path": "input/G70.txt",   "bks": 9591,  "weighted": False},
