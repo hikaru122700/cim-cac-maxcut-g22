@@ -1,0 +1,17 @@
+G22: CIM 640 runs x 1500 rounds in 16s; mean gap 0.476%
+G22 random: 4626 gens, final gap 0.002%, gen0 0.228% (125s)
+G22 cim_all: 1000 gens, final gap 0.017%, gen0 0.073% (29s)
+G22 cim_cut: 1000 gens, final gap 0.006%, gen0 0.018% (29s)
+G55: CIM 640 runs x 1500 rounds in 19s; mean gap 1.218%
+G55 random: 6439 gens, final gap 0.368%, gen0 2.577% (180s)
+G55 cim_all: 1000 gens, final gap 0.357%, gen0 0.834% (31s)
+G55 cim_cut: 1000 gens, final gap 0.326%, gen0 0.757% (30s)
+G70: CIM 640 runs x 1500 rounds in 31s; mean gap 1.196%
+G70 random: 16360 gens, final gap 0.788%, gen0 3.985% (452s)
+G70 cim_all: 1000 gens, final gap 0.714%, gen0 0.974% (30s)
+G70 cim_cut: 1000 gens, final gap 0.626%, gen0 0.911% (30s)
+K2000: CIM 640 runs x 1500 rounds in 1232s; mean gap 1.103%
+K2000 random: 4731 gens, final gap 0.016%, gen0 0.874% (5452s)
+K2000 cim_all: 1000 gens, final gap 0.065%, gen0 0.232% (1283s)
+K2000 cim_cut: 1000 gens, final gap 0.038%, gen0 0.182% (1053s)
+saved C:\Users\owner\igarashi\cim-cac-maxcut-g22\results\2026-12-06\ga_equal_clock\v1_G22_G55_G70_K2000_pop10_k40_R1500

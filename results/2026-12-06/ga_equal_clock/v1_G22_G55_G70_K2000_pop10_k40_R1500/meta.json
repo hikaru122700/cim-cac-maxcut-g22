@@ -1,0 +1,119 @@
+{
+ "experiment": "ga_equal_clock",
+ "pop": 10,
+ "K": 40,
+ "trials": 16,
+ "cim_rounds": 1500,
+ "cim_gens": 1000,
+ "cim_params_file": "results/2026-11-30/cim_tune/v1_rounds1500/params.json",
+ "seed_base": {
+  "cim": 750000000,
+  "ga": 760000000
+ },
+ "graphs": {
+  "G22": {
+   "n": 2000,
+   "bks": 13359,
+   "ga_params": {
+    "pop_size": 10,
+    "ts_iters": 35238,
+    "cr": 2159,
+    "alpha_tenure": 40,
+    "beta_quality": 0.8373501301265787
+   },
+   "generations": {
+    "random": 4626,
+    "cim_all": 1000,
+    "cim_cut": 1000
+   },
+   "cim_params": {
+    "kappa": 253.83145431791291,
+    "L": 0.027829145901910754,
+    "gamma": 7.2102623149028435,
+    "eta": 0.09184765832117335,
+    "bandwidth": 1640034004.7080789,
+    "photon_energy": 6.335180067425749e-20,
+    "dP_per_round": 1.553743564765986e-05,
+    "coupling": -0.04942805518421356
+   }
+  },
+  "G55": {
+   "n": 5000,
+   "bks": 10299,
+   "ga_params": {
+    "pop_size": 10,
+    "ts_iters": 58453,
+    "cr": 930,
+    "alpha_tenure": 13,
+    "beta_quality": 0.43297527070849817
+   },
+   "generations": {
+    "random": 6439,
+    "cim_all": 1000,
+    "cim_cut": 1000
+   },
+   "cim_params": {
+    "kappa": 272.04265341053053,
+    "L": 0.03891317945029833,
+    "gamma": 13.849408639042519,
+    "eta": 0.021574345483876836,
+    "bandwidth": 1000000000.0,
+    "photon_energy": 6.6e-20,
+    "dP_per_round": 2.3840833708710143e-05,
+    "coupling": -0.08350423644752857
+   }
+  },
+  "G70": {
+   "n": 10000,
+   "bks": 9591,
+   "ga_params": {
+    "pop_size": 10,
+    "ts_iters": 41152,
+    "cr": 521,
+    "alpha_tenure": 11,
+    "beta_quality": 0.6617624429773965
+   },
+   "generations": {
+    "random": 16360,
+    "cim_all": 1000,
+    "cim_cut": 1000
+   },
+   "cim_params": {
+    "kappa": 118.14564731701302,
+    "L": 0.08048227969301248,
+    "gamma": 10.308992438079033,
+    "eta": 0.02076917299355281,
+    "bandwidth": 1000000000.0,
+    "photon_energy": 6.6e-20,
+    "dP_per_round": 9.87421961565899e-06,
+    "coupling": -0.18509029012074876
+   }
+  },
+  "K2000": {
+   "n": 2000,
+   "bks": 33337,
+   "ga_params": {
+    "pop_size": 10,
+    "ts_iters": 34237,
+    "cr": 1770,
+    "alpha_tenure": 25,
+    "beta_quality": 0.3112738802618131
+   },
+   "generations": {
+    "random": 4731,
+    "cim_all": 1000,
+    "cim_cut": 1000
+   },
+   "cim_params": {
+    "kappa": 112.01876727872532,
+    "L": 0.06095325641131206,
+    "gamma": 17.534695891993056,
+    "eta": 0.014984023179963338,
+    "bandwidth": 1000000000.0,
+    "photon_energy": 6.6e-20,
+    "dP_per_round": 4.577185718487086e-05,
+    "coupling": -0.0039880456603389874
+   }
+  }
+ }
+}
