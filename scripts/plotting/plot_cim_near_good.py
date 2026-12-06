@@ -1,7 +1,7 @@
 """plot_cim_near_good.py — 検証4・5 のスライド用の図(cim_near_good の summary.json から)。
 
   near.png  : CIM の解が「最良解の近傍」「いずれかの良い解の近傍」に入る割合(問題ごと)
-  pairs.png : CIM の解どうしの距離が半径以内の組の割合(問題ごと)
+  pairs.png : CIM の解どうしの距離が近傍の大きさ以内の組の割合(問題ごと)
 
   python scripts/plotting/plot_cim_near_good.py results/2026-12-06/cim_near_good/v1_4graphs_R1500
 """
@@ -74,7 +74,7 @@ def main() -> None:
 
     fig, ax = plt.subplots(figsize=(7.0, 4.6))
     bars(ax, names, [pairs], ["#444444"], ["CIM の解どうし"])
-    ax.set_ylabel("半径以内の組の割合 (%)")
+    ax.set_ylabel("近傍の大きさ以内の組の割合 (%)")
     fig.tight_layout()
     fig.savefig(d / "pairs.png", dpi=200)
     plt.close(fig)

@@ -146,7 +146,7 @@ def plot_slow(out: Path) -> None:
     for g, color in (("G55", RED), ("G70", BLACK)):       # 問題ごとの近傍の半径
         r = load(RADIUS / RADIUS_RUNS[g])["radius"]
         ax.axhline(r, color=color, ls="--", lw=2)
-        ax.text(1500, r + 0.005, f"{g} の半径 {r:g}", color=color, fontsize=20, va="bottom")
+        ax.text(1500, r + 0.005, f"{g} の近傍の大きさ {r:g}", color=color, fontsize=20, va="bottom")
     ax.set_xscale("log", base=2)
     ax.set_xticks([1500, 3000, 6000, 12000], ["1500", "3000", "6000", "12000"])
     ax.minorticks_off()
