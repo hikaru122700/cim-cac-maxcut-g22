@@ -1,0 +1,24 @@
+{
+ "graph": "G22",
+ "pools": 30,
+ "clocks_per_N": 464000,
+ "cim_select_sa": {
+  "mean": 0.01222646405669087,
+  "ci95": 0.0020488999837556957,
+  "median": 0.007485590238790328,
+  "bks_reached": 0
+ },
+ "sa_only": {
+  "mean": 0.006237991865658608,
+  "ci95": 0.0010153525745023974,
+  "median": 0.007485590238790328,
+  "bks_reached": 5
+ },
+ "p": 7.307656717634633e-06,
+ "random_sweeps": 29000,
+ "random_t0": 2.0,
+ "random_single_mean": 0.061459814856401423,
+ "cim_single_mean": 0.09141777079122688,
+ "source": "results/2026-11-30/valley_other_graphs/v6_G22_P100_ref960_B1600_T2_R1500",
+ "seconds": 141.5
+}

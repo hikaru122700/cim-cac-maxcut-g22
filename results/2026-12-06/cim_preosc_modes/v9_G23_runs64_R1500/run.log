@@ -1,0 +1,7 @@
+G23: n=2000, params {'kappa': 230.33686956419044, 'L': 0.012628256595730702, 'gamma': 26.448090398807945, 'eta': 0.1991954700994872, 'bandwidth': 1000000000.0, 'photon_energy': 6.6e-20, 'dP_per_round': 4.924621325836987e-05, 'coupling': -0.05673889325439938} (results/2026-12-06/cim_tune/v1_rounds1500_new4/params.json); top mu [0.51582, 0.50955, 0.50778, 0.50672, 0.50266] (0s)
+run 16/64 (5s), k_lin 104
+run 32/64 (9s), k_lin 102
+run 48/64 (13s), k_lin 102
+run 64/64 (16s), k_lin 104
+k_lin median 102; gap12 0.0065, modes grown (PR) 2.9; best in top10 0.356; at k_lin: w_top10 0.967, d_best 0.417; final d_best 0.376; d(lin, final) 0.236
+saved: C:\Users\owner\igarashi\cim-cac-maxcut-g22\results\2026-12-06\cim_preosc_modes\v9_G23_runs64_R1500

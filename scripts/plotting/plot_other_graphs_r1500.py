@@ -30,6 +30,7 @@ RUNS = {"G22": "v6_G22_P100_ref960_B1600_T2_R1500", "G55": "v7_G55_P100_ref960_B
 RADIUS = ROOT / "results" / "2026-12-01" / "neighborhood_radius"
 RADIUS_RUNS = {"G22": "v2_G22_runs1600", "G55": "v3_G55_runs1600", "G70": "v4_G70_runs1600",
                "K2000": "v5_K2000_runs400"}
+FAIR = Path("results/2026-12-06/fair_random_start/v1_4graphs_S5000")
 PUMP_RUNS = {"G55": "v4_G55_P10_R1500_slow1-2-4-8", "G70": "v5_G70_P10_R1500_slow1-2-4-8"}
 RED, GRAY, BLACK = "#FF0000", "#9a9a9a", "#000000"
 
@@ -110,7 +111,10 @@ def plot_sa_gap(out: Path) -> None:
     names = list(RUNS)
     st = [load(VALLEY / RUNS[g])["results"]["starts"] for g in names]
     cim = [s["cim_final"]["gap"]["mean"] for s in st]
-    rnd = [s["random_final"]["gap"]["mean"] for s in st]
+    # ランダムな解からの SA は、ランダムな解に合った T0(REF_T_START)で回し直した値を使う(2026-12-06 fair_random_start)。
+    # valley_other_graphs はランダム側も CIM 側と同じ T0(G55・G70 0.5、K2000 10)で回していた。
+    fair = load(FAIR)["results"]
+    rnd = [fair[g]["random_fair_t0"]["mean"] for g in names]
     x = range(len(names))
     fig, ax = plt.subplots(figsize=(6, 4.6))
     w = 0.38
@@ -121,7 +125,7 @@ def plot_sa_gap(out: Path) -> None:
             ax.text(b.get_x() + b.get_width() / 2, b.get_height() + 0.03, f"{b.get_height():.2f}",
                     ha="center", fontsize=13)
     ax.set_xticks(list(x), names)
-    ax.set_ylim(0, 2.4)
+    ax.set_ylim(0, 1.1)
     ax.set_ylabel("BKS とのずれ [%]")
     ax.legend(loc="upper left", frameon=False)
     style(ax)

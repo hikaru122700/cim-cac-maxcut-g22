@@ -1,0 +1,26 @@
+G1: n=800 edges=19176 BKS=11624; top eigenvalues [0.3743, 0.373, 0.3676]
+CIM: 1500 rounds, params {'kappa': 173.43876992799997, 'L': 0.01277173896795934, 'gamma': 2.87517537642807, 'eta': 0.2948357398462534, 'bandwidth': 1000000000.0, 'photon_energy': 6.6e-20, 'dP_per_round': 4.242857202035349e-05, 'coupling': -0.02819570640016287} (file results/2026-12-06/cim_tune/v1_rounds1500_new4/params.json)
+R: 960 long SA, best 11624 (BKS 11624, gap 0.000%), 461 hits, 226 distinct (69s)
+CIM pool 1/100: 5s mean=11592.1 top16=11618.2
+CIM pool 11/100: 50s mean=11592.2 top16=11618.0
+CIM pool 21/100: 94s mean=11590.5 top16=11619.0
+CIM pool 31/100: 138s mean=11594.5 top16=11619.2
+CIM pool 41/100: 181s mean=11592.2 top16=11617.6
+CIM pool 51/100: 223s mean=11591.9 top16=11618.8
+CIM pool 61/100: 265s mean=11591.8 top16=11618.1
+CIM pool 71/100: 309s mean=11592.9 top16=11619.5
+CIM pool 81/100: 352s mean=11593.9 top16=11618.2
+CIM pool 91/100: 397s mean=11593.7 top16=11618.5
+CIM pool 100/100: 435s mean=11594.2 top16=11619.9
+S: SA from 1600 CIM / random starts (29s): gap 0.0080% vs 0.2570%; start d median CIM 0.023 (raw 0.288), final d median CIM 0.000 random 0.395
+B2 d=0.00: final 0.0000% ± 0.0000, final d median 0.000 (14s)
+B2 d=0.05: final 0.0115% ± 0.0012, final d median 0.000 (15s)
+B2 d=0.10: final 0.0115% ± 0.0012, final d median 0.000 (15s)
+B2 d=0.20: final 0.0128% ± 0.0013, final d median 0.000 (15s)
+B2 d=0.30: final 0.0226% ± 0.0023, final d median 0.000 (15s)
+B2 d=0.40: final 0.1252% ± 0.0074, final d median 0.127 (14s)
+B2 d=0.50: final 0.2538% ± 0.0073, final d median 0.391 (14s)
+C2 sign(u1): start d 0.230 -> final 0.0199% (14s)
+C2 sign(u2): start d 0.364 -> final 0.2828% (14s)
+C1: refs ov1 0.524 ov2 0.259; CIM ov1 0.549 ov2 0.253; SA-after near/far AUC 0.91
+saved: C:\Users\owner\igarashi\cim-cac-maxcut-g22\results\2026-12-06\valley_other_graphs\v1_G1_P100_ref960_B1600_T2_R1500 (663s)

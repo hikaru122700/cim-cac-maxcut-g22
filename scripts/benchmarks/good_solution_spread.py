@@ -37,7 +37,9 @@ from scripts.benchmarks.valley_other_graphs import (GRAPH_OFFSET, REF_SWEEPS, RE
 
 EXPERIMENT_KIND = "good_solution_spread"
 # 12/1 に問題ごとに測った近傍の半径(results/2026-12-01/neighborhood_radius/RESULTS.md)
-RADIUS = {"G22": 0.375, "G55": 0.175, "G70": 0.25, "K2000": 0.175}
+RADIUS = {"G22": 0.375, "G55": 0.175, "G70": 0.25, "K2000": 0.175,
+          # 2026-12-06 に測った新しい 4 問題(results/2026-12-06/neighborhood_radius)
+          "G1": 0.325, "G14": 0.1, "G15": 0.05, "G23": 0.275}
 TOP = 16
 
 

@@ -30,7 +30,9 @@ from scripts.benchmarks.algo_registry import load_context  # noqa: E402
 from scripts.benchmarks.bks_set_distance import canonical, dist_matrix  # noqa: E402
 
 EXPERIMENT_KIND = "cim_near_good"
-RADIUS = {"G22": 0.375, "G55": 0.175, "G70": 0.25, "K2000": 0.175}
+RADIUS = {"G22": 0.375, "G55": 0.175, "G70": 0.25, "K2000": 0.175,
+          # 2026-12-06 に測った新しい 4 問題(results/2026-12-06/neighborhood_radius)
+          "G1": 0.325, "G14": 0.1, "G15": 0.05, "G23": 0.275}
 CIM_TOP = 16
 TOL = 1e-6   # d の刻み(1/n ≥ 1e-4)より十分小さい
 RUNS = {
@@ -42,6 +44,14 @@ RUNS = {
             "results/2026-12-04/good_solution_spread/v1_G70_R960"),
     "K2000": ("results/2026-11-30/valley_other_graphs/v9_K2000_P6_ref96_B400_T10_R1500",
               "results/2026-12-04/good_solution_spread/v2_K2000_R96"),
+    "G1": ("results/2026-12-06/valley_other_graphs/v1_G1_P100_ref960_B1600_T2_R1500",
+            "results/2026-12-06/good_solution_spread/v1_G1_R960"),
+    "G14": ("results/2026-12-06/valley_other_graphs/v2_G14_P100_ref960_B1600_T0p5_R1500",
+            "results/2026-12-06/good_solution_spread/v2_G14_R960"),
+    "G15": ("results/2026-12-06/valley_other_graphs/v3_G15_P100_ref960_B1600_T0p5_R1500",
+            "results/2026-12-06/good_solution_spread/v3_G15_R960"),
+    "G23": ("results/2026-12-06/valley_other_graphs/v4_G23_P100_ref960_B1600_T2_R1500",
+            "results/2026-12-06/good_solution_spread/v4_G23_R960"),
 }
 
 

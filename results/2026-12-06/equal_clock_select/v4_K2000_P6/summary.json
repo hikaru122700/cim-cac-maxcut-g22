@@ -1,0 +1,24 @@
+{
+ "graph": "K2000",
+ "pools": 6,
+ "clocks_per_N": 464000,
+ "cim_select_sa": {
+  "mean": 0.21247662757096722,
+  "ci95": 0.026442568813592297,
+  "median": 0.2099769025407205,
+  "bks_reached": 0
+ },
+ "sa_only": {
+  "mean": 0.137484876663567,
+  "ci95": 0.0277605383274128,
+  "median": 0.12298647148813631,
+  "bks_reached": 0
+ },
+ "p": 0.012126619891622678,
+ "random_sweeps": 29000,
+ "random_t0": 50.0,
+ "random_single_mean": 0.35036770955194924,
+ "cim_single_mean": 0.36936561978182403,
+ "source": "results/2026-11-30/valley_other_graphs/v9_K2000_P6_ref96_B400_T10_R1500",
+ "seconds": 271.1
+}

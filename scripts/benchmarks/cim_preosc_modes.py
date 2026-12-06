@@ -56,6 +56,11 @@ REF_RUNS = {
     "G55": "results/2026-11-30/valley_other_graphs/v7_G55_P100_ref960_B1600_T0p5_R1500",
     "G70": "results/2026-11-30/valley_other_graphs/v8_G70_P100_ref960_B1600_T0p5_R1500",
     "K2000": "results/2026-11-30/valley_other_graphs/v9_K2000_P6_ref96_B400_T10_R1500",
+    # 新しい 4 問題(CIM のパラメータは CIM_PARAMS_FILE=results/2026-12-06/cim_tune/v1_rounds1500_new4/params.json で回す)
+    "G1": "results/2026-12-06/valley_other_graphs/v1_G1_P100_ref960_B1600_T2_R1500",
+    "G14": "results/2026-12-06/valley_other_graphs/v2_G14_P100_ref960_B1600_T0p5_R1500",
+    "G15": "results/2026-12-06/valley_other_graphs/v3_G15_P100_ref960_B1600_T0p5_R1500",
+    "G23": "results/2026-12-06/valley_other_graphs/v4_G23_P100_ref960_B1600_T2_R1500",
 }
 
 
