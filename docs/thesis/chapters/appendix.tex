@@ -1,0 +1,27 @@
+\appendix
+\chapter{CIM のパラメータ}\label{app:params}
+
+各問題で用いた CIM のパラメータ（1500 周）を表\ref{tab:params}に示す．帯域は $B=1\,\mathrm{GHz}$，光子のエネルギーは $h\nu=6.6\times10^{-20}\,\mathrm{J}$ で共通である．結合は $J_{ij}=\beta w_{ij}$ とした．
+
+\begin{table}[h]
+\centering
+\caption{CIM のパラメータ．$\Delta P$ は 1 周あたりのポンプ光の増え方，$\beta$ は結合の強さ．}\label{tab:params}
+\begin{tabular}{lrrrrrr}
+\toprule
+問題 & $\kappa$ & $L$ & $\gamma$ & $\eta$ & $\Delta P$ & $\beta$ \\
+\midrule
+G1 & 173 & 0.0128 & 2.88 & 0.295 & $4.24\times10^{-5}$ & $-0.0282$ \\
+G14 & 194 & 0.00638 & 1.65 & 0.155 & $2.68\times10^{-4}$ & $-0.0764$ \\
+G15 & 191 & 0.0548 & 6.8 & 0.0877 & $9.25\times10^{-6}$ & $-0.0393$ \\
+G22 & 254 & 0.0278 & 7.21 & 0.0918 & $1.55\times10^{-5}$ & $-0.0494$ \\
+G23 & 230 & 0.0126 & 26.4 & 0.199 & $4.92\times10^{-5}$ & $-0.0567$ \\
+G55 & 272 & 0.0389 & 13.8 & 0.0216 & $2.38\times10^{-5}$ & $-0.0835$ \\
+G70 & 118 & 0.0805 & 10.3 & 0.0208 & $9.87\times10^{-6}$ & $-0.185$ \\
+K2000 & 112 & 0.061 & 17.5 & 0.015 & $4.58\times10^{-5}$ & $-0.00399$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\chapter{実験の再現}\label{app:code}
+
+本研究のコードと結果は，GitHub のリポジトリ cim-cac-maxcut-g22 にある．各実験の出力は \texttt{results/<日付>/<実験の種類>/v<番号>\_<条件>/} に保存し，条件・乱数の種・結果の要約を各フォルダの \texttt{summary.json} と \texttt{RESULTS.md} に記録した．

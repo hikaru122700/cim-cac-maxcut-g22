@@ -1,0 +1,7 @@
+G70: n=10000, params {'kappa': 118.14564731701302, 'L': 0.08048227969301248, 'gamma': 10.308992438079033, 'eta': 0.02076917299355281, 'bandwidth': 1000000000.0, 'photon_energy': 6.6e-20, 'dP_per_round': 9.87421961565899e-06, 'coupling': -0.18509029012074876} (results/2026-11-30/cim_tune/v1_rounds1500/params.json); top mu [0.65834, 0.65492, 0.65029, 0.64887, 0.64589] (3s)
+run 16/64 (16s), k_lin 188
+run 32/64 (29s), k_lin 196
+run 48/64 (43s), k_lin 186
+run 64/64 (55s), k_lin 190
+k_lin median 190; gap12 0.0043, modes grown (PR) 1.5; best in top10 0.035; at k_lin: w_top10 0.642, d_best 0.442; final d_best 0.439; d(lin, final) 0.254
+saved: C:\Users\owner\igarashi\cim-cac-maxcut-g22\results\2026-12-06\cim_preosc_modes\v4_G70_runs64_R1500

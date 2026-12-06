@@ -1,0 +1,67 @@
+\chapter{原理}\label{ch:principle}
+
+\section{MAX-CUT 問題とイジング模型}
+
+頂点集合 $V$（$|V|=N$），辺集合 $E$，辺の重み $w_{ij}$ をもつグラフを考える．各頂点 $i$ に $s_i\in\{+1,-1\}$ を割り当て，$s_i$ が異なる頂点を結ぶ辺を「切断される辺」と呼ぶ．カット値は
+\begin{equation}
+  C(\boldsymbol{s}) = \sum_{(i,j)\in E} w_{ij}\,\frac{1 - s_i s_j}{2}
+  \label{eq:cut}
+\end{equation}
+であり，MAX-CUT 問題は $C(\boldsymbol{s})$ を最大にする $\boldsymbol{s}$ を求める問題である．全スピンを反転した $-\boldsymbol{s}$ は同じカット値をもつので，本論文では $\boldsymbol{s}$ と $-\boldsymbol{s}$ を同じ解とみなす．
+
+イジング模型のエネルギーを
+\begin{equation}
+  H(\boldsymbol{s}) = -\sum_{(i,j)\in E} J_{ij}\, s_i s_j
+\end{equation}
+とし，結合を $J_{ij}=-w_{ij}$ とおくと，式\eqref{eq:cut}から $C(\boldsymbol{s}) = \frac{1}{2}\sum w_{ij} - \frac{1}{2}H(\boldsymbol{s})$ となる．したがって，カット値の最大化はエネルギーの最小化と同じである\cite{lucas2014}．重みが正の辺では，2 つのスピンが逆向きのほうがエネルギーが低く，その辺は切断される．
+
+\section{コヒーレントイジングマシン}
+
+\subsection{測定フィードバック型 CIM の構成}
+
+測定フィードバック型 CIM\cite{inagaki2016,mcmahon2016}は，位相感応増幅器（PSA）を含むファイバの輪に $N$ 個の光パルスを時間をずらして周回させ，パルス 1 個をスピン 1 個に対応させる．各周回で，パルスの一部を取り出してホモダイン測定で振幅 $c_i$ を測り，計算機（FPGA など）で結合の和 $\sum_j J_{ij}c_j$ を計算し，その値に対応する光を変調器で作ってパルスに注入する．PSA はポンプ光の位相に対して 0 と $\pi$ の位相成分だけを増幅するので，振幅は実数とみなせ，その符号をスピン $s_i=\mathrm{sign}(c_i)$ とする．
+
+\subsection{CIM の時間発展のモデル}
+
+本研究では，パルス励起の PSA をもつファイバループ型 CIM の進行波モデル\cite{inoue2022}にもとづくシミュレーションを用いる．第 $k$ 周回のパルス $i$ の振幅 $c_i(k)$ は次のように更新される．
+\begin{align}
+  x_i(k) &= \sqrt{\eta}\, c_i(k) + \sum_j J_{ij}\, c_j(k), \label{eq:cim_in}\\
+  G_i(k) &= \exp\!\Bigl[g_0(k)\bigl(1 - \gamma\, x_i(k)^2\bigr)\Bigr], \qquad g_0(k) = 2\kappa L\sqrt{P(k)}, \label{eq:cim_gain}\\
+  c_i(k+1) &= \sqrt{G_i(k)}\,\bigl(x_i(k) + \sigma\,n_i(k)\bigr). \label{eq:cim_update}
+\end{align}
+ここで $\eta$ は輪の透過率，$J_{ij}$ は結合（本研究では $J_{ij}=\beta w_{ij}$，$\beta<0$ は結合の強さ），$\gamma$ は増幅の飽和の強さ，$\kappa$ と $L$ は PSA の非線形係数と長さ，$P(k)=(k+1)\Delta P$ は周回ごとに $\Delta P$ ずつ強くするポンプ光の強さである．$n_i(k)$ は標準正規乱数，$\sigma=\sqrt{(2-\eta)B h\nu/4}$ は真空雑音の大きさ（$B$ は帯域，$h\nu$ は光子のエネルギー）である．各周回で式\eqref{eq:cut}のカット値を計算し，途中で最もカット値の高かった符号を CIM の出力解とする．
+
+\subsection{発振前と発振後}
+
+振幅が小さい間は $\gamma x_i^2 \ll 1$ なので，式\eqref{eq:cim_gain}の利得はスピンによらず $e^{g_0(k)}$ となり，式\eqref{eq:cim_update}は線形な写像
+\begin{equation}
+  \boldsymbol{c}(k+1) \approx e^{g_0(k)/2}\bigl(\sqrt{\eta}\,I + J\bigr)\boldsymbol{c}(k) + \text{雑音}
+  \label{eq:cim_linear}
+\end{equation}
+になる．結合行列 $J$ の固有値を大きい順に $\mu_1\ge\mu_2\ge\cdots$，対応する固有ベクトルを $\boldsymbol{u}_1,\boldsymbol{u}_2,\ldots$ とすると，振幅の $\boldsymbol{u}_k$ 方向の成分は 1 周回ごとに $e^{g_0/2}(\sqrt{\eta}+\mu_k)$ 倍になる．したがって，この段階（本論文では発振前と呼ぶ）では，固有値の大きい固有ベクトルの成分ほど速く育つ．$J=\beta W$（$\beta<0$，$W$ は重み付きの隣接行列）なので，$J$ の最大固有値の固有ベクトルは $W$ の最小固有値の固有ベクトルにあたる．$W$ の最小固有値の固有ベクトルの符号は，カット値の大きい分割の近似として知られている\cite{trevisan2012}．
+
+ポンプ光が強くなり振幅が大きくなると，$\gamma x_i^2$ が無視できなくなり，利得が飽和して振幅は $+$ か $-$ の一定の大きさに分かれる（発振後）．本論文では，飽和の度合い $\gamma\,\overline{x_i^2}$（全パルスの平均）が初めて $0.01$ 以上になった周回を，発振前の終わり $k_{\mathrm{lin}}$ とする．
+
+\section{焼きなまし法（SA）}
+
+SA\cite{kirkpatrick1983}は，現在の解から 1 つのスピンを選んで反転を試み，カット値の変化 $\Delta C$ に対して，$\Delta C\ge 0$ なら受け入れ，$\Delta C<0$ なら確率 $\exp(\Delta C/T)$ で受け入れる（メトロポリス法）．温度 $T$ は開始温度 $T_0$ から終了温度 $T_{\mathrm{end}}$ まで，反転の試行ごとに指数的に下げる．$N$ 回の反転の試行を 1 スイープと呼び，SA の長さをスイープ数で表す．途中で最もカット値の高かった解を SA の出力とする．
+
+SA の結果が初期解に依存する度合いは $T_0$ で変わる．$T_0$ が高いと，始めのうちはカット値を下げる反転も多く受け入れるので，SA は初期解から大きく離れ，初期解の違いは結果に残りにくい．$T_0$ が低いと，SA は初期解の近くを探す．
+
+\section{遺伝的アルゴリズム（GA）}
+
+本研究の GA は，MAX-CUT 問題に対するメメティックアルゴリズム\cite{wu2012}である．$p$ 個の解（個体）からなる集団を持ち，次をくり返す．
+\begin{enumerate}
+  \item 集団から 2 つの親を選び，交叉で子を作る．交叉では，2 つの親でスピンが一致する頂点はその値を子に引き継ぎ，一致しない頂点は選び直す．
+  \item 子をタブー探索で改良する．タブー探索は，カット値の増分が最大の 1 スピンの反転を，最近反転したスピン（タブー）を除いてくり返す．
+  \item 子のカット値と，集団の個体とのハミング距離をもとに，子を集団に入れるか，どの個体と入れ替えるかを決める．
+\end{enumerate}
+初期集団は通常ランダムな解で作る．本研究では，この初期集団を CIM の解で作る．GA は解どうしを組み合わせて探すので，初期集団の個体の質と互いの距離の両方が結果に関わる．
+
+\section{ハミング距離}
+
+2 つの解 $\boldsymbol{s},\boldsymbol{s}'$ の距離として，向きが異なるスピンの割合
+\begin{equation}
+  d(\boldsymbol{s},\boldsymbol{s}') = \frac{1}{N}\min\Bigl(\,\bigl|\{i: s_i\neq s'_i\}\bigr|,\; N - \bigl|\{i: s_i\neq s'_i\}\bigr|\Bigr)
+\end{equation}
+を用いる．全反転を同じ解とみなすので，$0\le d\le 0.5$ であり，$d=0$ は同じ解，$d=0.5$ は無関係な解を表す．

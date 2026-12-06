@@ -1,0 +1,8 @@
+G22: CIM 16 x 1500 rounds, gap 0.460% (1s); params {'kappa': 253.83145431791291, 'L': 0.027829145901910754, 'gamma': 7.2102623149028435, 'eta': 0.09184765832117335, 'bandwidth': 1640034004.7080789, 'photon_energy': 6.335180067425749e-20, 'dP_per_round': 1.553743564765986e-05, 'coupling': -0.04942805518421356}
+S=0: clocks/N 1500: CIM+SA 0.4599% (best 0.2695) vs SA only 0.4515% (best 0.2246) (1s)
+S=100: clocks/N 1600: CIM+SA 0.4538% (best 0.2695) vs SA only 0.4388% (best 0.0524) (2s)
+S=300: clocks/N 1800: CIM+SA 0.4393% (best 0.2695) vs SA only 0.4318% (best 0.1123) (2s)
+S=1000: clocks/N 2500: CIM+SA 0.3514% (best 0.0674) vs SA only 0.3888% (best 0.0599) (3s)
+S=3000: clocks/N 4500: CIM+SA 0.2241% (best 0.0150) vs SA only 0.2606% (best 0.0225) (5s)
+S=10000: clocks/N 11500: CIM+SA 0.1394% (best 0.0075) vs SA only 0.0917% (best 0.0075) (9s)
+saved: C:\Users\owner\igarashi\cim-cac-maxcut-g22\results\2026-12-06\equal_clock_sa\v1_G22_runs16_R1500
