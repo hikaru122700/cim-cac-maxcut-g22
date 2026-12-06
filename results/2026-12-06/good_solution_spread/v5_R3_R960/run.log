@@ -1,0 +1,3 @@
+R3: 960 long SA (42104 sweeps, T0 2.0) 335s; cuts match reference run: True
+gap top16 mean 0.018% | d to best: median 0.289, in radius 85.2% | top16 pairwise d median 0.134, in radius 100.0%
+saved: C:\Users\owner\igarashi\cim-cac-maxcut-g22\results\2026-12-06\good_solution_spread\v5_R3_R960

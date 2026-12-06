@@ -26,13 +26,15 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts.benchmarks.algo_registry import load_context  # noqa: E402
+from scripts.benchmarks.algo_registry import DEGREE_STUDY, load_context  # noqa: E402
 from scripts.benchmarks.bks_set_distance import canonical, dist_matrix  # noqa: E402
 
 EXPERIMENT_KIND = "cim_near_good"
 RADIUS = {"G22": 0.375, "G55": 0.175, "G70": 0.25, "K2000": 0.175,
           # 2026-12-06 に測った新しい 4 問題(results/2026-12-06/neighborhood_radius)
           "G1": 0.325, "G14": 0.1, "G15": 0.05, "G23": 0.275}
+# 検証12(次数の調査)の自作グラフ:input/degree/study.json から足す
+RADIUS.update({g: float(v["radius"]) for g, v in DEGREE_STUDY.items() if "radius" in v})
 CIM_TOP = 16
 TOL = 1e-6   # d の刻み(1/n ≥ 1e-4)より十分小さい
 RUNS = {
@@ -53,6 +55,8 @@ RUNS = {
     "G23": ("results/2026-12-06/valley_other_graphs/v4_G23_P100_ref960_B1600_T2_R1500",
             "results/2026-12-06/good_solution_spread/v4_G23_R960"),
 }
+# 検証12(次数の調査)の自作グラフ:input/degree/study.json から足す
+RUNS.update({g: (v["valley_run"], v["good_run"]) for g, v in DEGREE_STUDY.items() if "good_run" in v})
 
 
 def describe(x: np.ndarray) -> dict:
@@ -120,10 +124,11 @@ def main() -> None:
     kind_root.mkdir(parents=True, exist_ok=True)
     nums = [int(p.name.split("_", 1)[0][1:]) for p in kind_root.iterdir()
             if p.is_dir() and p.name.split("_", 1)[0][1:].isdigit()]
-    out = kind_root / f"v{max(nums, default=0) + 1}_4graphs_R1500"
+    only = sys.argv[1:] or list(RUNS)
+    out = kind_root / f"v{max(nums, default=0) + 1}_{'_'.join(sys.argv[1:]) or '4graphs'}_R1500"
     out.mkdir()
     results, arrays = {}, {}
-    for graph in RUNS:
+    for graph in only:
         res, arr = analyze(graph)
         results[graph] = res
         arrays.update(arr)

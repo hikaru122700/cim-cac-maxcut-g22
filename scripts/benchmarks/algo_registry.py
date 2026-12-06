@@ -187,6 +187,30 @@ for _name, _cpl in _STEP3_COUPLING.items():
 import json as _json
 import os as _os
 
+# --- 検証12(次数の調査):自分で作ったグラフ(scripts/utils/make_degree_graphs.py が input/degree/study.json に書く) ---
+# BKS の文献値がないので、bks には長い SA で得た最良のカット値を入れる(literature ではない)。
+DEGREE_STUDY_FILE = _os.path.join("input", "degree", "study.json")
+
+
+def load_degree_study() -> dict:
+    if not _os.path.exists(DEGREE_STUDY_FILE):
+        return {}
+    with open(DEGREE_STUDY_FILE, "r", encoding="utf-8") as f:
+        return _json.load(f)
+
+
+DEGREE_STUDY = load_degree_study()
+for _name, _info in DEGREE_STUDY.items():
+    DATASETS[_name] = {"path": _info["path"], "bks": int(_info.get("bks", 0)), "weighted": bool(_info["weighted"])}
+    PARAMS[_name] = {
+        "CIM": dict(_CIM_GSET),
+        "CAC": None,
+        "SA": dict(t_start=float(_info.get("t_start", 2.0)), t_end=0.001),
+        "SB": dict(variant="dSB", dt=0.5, a0=1.0),
+        "PT": dict(num_temps=16, t_min=0.05, t_max=3.0, swap_interval=1, icm_interval=5),
+        "GA": dict(pop_size=10, ts_iters=40000, cr=3000, alpha_tenure=15, beta_quality=0.6),
+    }
+
 # 環境変数 CIM_PARAMS_FILE があればそちらを読む(例: 1500 周回で調整し直した値)
 _OVERRIDE_PATH = _os.environ.get("CIM_PARAMS_FILE") or _os.path.join("results", "anytime_tuned_params.json")
 

@@ -39,13 +39,15 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from modules.SA import simulate_sa_warm  # noqa: E402
-from scripts.benchmarks.algo_registry import PARAMS, load_context, run_cim  # noqa: E402
+from scripts.benchmarks.algo_registry import DEGREE_STUDY, PARAMS, load_context, run_cim  # noqa: E402
 from scripts.benchmarks.bks_set_distance import canonical, dist_matrix  # noqa: E402
 from scripts.benchmarks.eigvec_valley import top_eigvecs  # noqa: E402
 
 EXPERIMENT_KIND = "valley_other_graphs"
 # 2026-12-06 に G1・G14・G15・G23 を後ろに足した(前の 4 問題の GRAPH_OFFSET = seed は変わらない)
 GRAPHS = ("G22", "G55", "G70", "K2000", "G1", "G14", "G15", "G23")
+# 検証12(次数の調査)の自作グラフ:input/degree/study.json から足す
+GRAPHS = GRAPHS + tuple(g for g in DEGREE_STUDY if g not in GRAPHS)
 SWEEPS, T_START, T_END = 5000, 2.0, 0.001     # G22 の実験 A〜D と同じ SA
 REF_SWEEPS = 42104                            # G22 で BKS 解を集めた長い SA と同じ
 # 参照解を集める長い SA の開始温度:ランダム解から 5000 スイープで一番良かった温度(2026-11-16 の下調べ、各 48 本)
@@ -53,6 +55,8 @@ REF_T_START = {"G22": 2.0, "G55": 1.0, "G70": 1.0, "K2000": 50.0,
                # 足した問題は下調べをせず、同じ作り方の問題にそろえた:G1・G23 はランダムグラフ(G22 と同じ)、
                # G14・G15 は平面に近い疎なグラフ(G55・G70 と同じく次数が小さい)
                "G1": 2.0, "G23": 2.0, "G14": 1.0, "G15": 1.0}
+# 検証12(次数の調査)の自作グラフ:input/degree/study.json から足す
+REF_T_START.update({g: float(v["t_start"]) for g, v in DEGREE_STUDY.items() if "t_start" in v})
 CIM_ROUNDS, CIM_K, CIM_TOP = 2400, 256, 16    # sa_trajectory v3 と同じ
 CIM_SEED_START = 1000
 VALLEY_EDGE = 0.3                             # G22 の検証1 で決めた谷の境(他の問題では B2 の結果で確かめる)

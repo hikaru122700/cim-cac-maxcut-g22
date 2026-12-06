@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts.benchmarks.algo_registry import load_context  # noqa: E402
+from scripts.benchmarks.algo_registry import DEGREE_STUDY, load_context  # noqa: E402
 from scripts.benchmarks.bks_set_distance import canonical, dist_matrix  # noqa: E402
 from scripts.benchmarks.valley_other_graphs import (GRAPH_OFFSET, REF_SWEEPS, REF_T_START, SEED_BASE,  # noqa: E402
                                                     describe, gap_pct, run_batched)
@@ -40,6 +40,8 @@ EXPERIMENT_KIND = "good_solution_spread"
 RADIUS = {"G22": 0.375, "G55": 0.175, "G70": 0.25, "K2000": 0.175,
           # 2026-12-06 に測った新しい 4 問題(results/2026-12-06/neighborhood_radius)
           "G1": 0.325, "G14": 0.1, "G15": 0.05, "G23": 0.275}
+# 検証12(次数の調査)の自作グラフ:input/degree/study.json から足す
+RADIUS.update({g: float(v["radius"]) for g, v in DEGREE_STUDY.items() if "radius" in v})
 TOP = 16
 
 

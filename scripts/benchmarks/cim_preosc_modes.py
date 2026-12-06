@@ -40,7 +40,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from modules.CIM import _simulate_cim_trajectory  # noqa: E402
-from scripts.benchmarks.algo_registry import PARAMS, load_context  # noqa: E402
+from scripts.benchmarks.algo_registry import DEGREE_STUDY, PARAMS, load_context  # noqa: E402
 from scripts.benchmarks.bks_set_distance import canonical, dist_matrix  # noqa: E402
 from scripts.benchmarks.eigvec_valley import top_eigvecs  # noqa: E402
 
@@ -62,6 +62,8 @@ REF_RUNS = {
     "G15": "results/2026-12-06/valley_other_graphs/v3_G15_P100_ref960_B1600_T0p5_R1500",
     "G23": "results/2026-12-06/valley_other_graphs/v4_G23_P100_ref960_B1600_T2_R1500",
 }
+# 検証12(次数の調査)の自作グラフ:input/degree/study.json から足す
+REF_RUNS.update({g: v["valley_run"] for g, v in DEGREE_STUDY.items() if "valley_run" in v})
 
 
 def describe(x: np.ndarray) -> dict:
