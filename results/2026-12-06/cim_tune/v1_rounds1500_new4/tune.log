@@ -1,0 +1,57 @@
+[tune] G1/CIM budget=1500 num_trials=8 optuna_trials=300
+[tune] first trial (warm start) mean = 11558.8
+[tune] best mean weighted cut = 11599.8 (bks=11624, gap_mean=24.2)
+[tune] best params: {
+ "kappa": 173.43876992799997,
+ "L": 0.01277173896795934,
+ "gamma": 2.87517537642807,
+ "eta": 0.2948357398462534,
+ "bandwidth": 1000000000.0,
+ "photon_energy": 6.6e-20,
+ "dP_per_round": 4.242857202035349e-05,
+ "coupling": -0.02819570640016287
+}
+[tune] saved ¨ results/2026-12-06/cim_tune/v1_rounds1500_new4/params.json
+[tune] G14/CIM budget=1500 num_trials=8 optuna_trials=300
+[tune] first trial (warm start) mean = 3027.8
+[tune] best mean weighted cut = 3031.2 (bks=3064, gap_mean=32.8)
+[tune] best params: {
+ "kappa": 194.43477230254726,
+ "L": 0.006379381622731405,
+ "gamma": 1.6460460545062525,
+ "eta": 0.15467481632014865,
+ "bandwidth": 1000000000.0,
+ "photon_energy": 6.6e-20,
+ "dP_per_round": 0.00026824194477055504,
+ "coupling": -0.07641358990940109
+}
+[tune] saved ¨ results/2026-12-06/cim_tune/v1_rounds1500_new4/params.json
+[tune] G15/CIM budget=1500 num_trials=8 optuna_trials=300
+[tune] first trial (warm start) mean = 3017.0
+[tune] best mean weighted cut = 3021.0 (bks=3050, gap_mean=29.0)
+[tune] best params: {
+ "kappa": 191.48268174364762,
+ "L": 0.05476152667217705,
+ "gamma": 6.8033969669492915,
+ "eta": 0.08773638641130996,
+ "bandwidth": 1000000000.0,
+ "photon_energy": 6.6e-20,
+ "dP_per_round": 9.253078512611261e-06,
+ "coupling": -0.039270548226324614
+}
+[tune] saved ¨ results/2026-12-06/cim_tune/v1_rounds1500_new4/params.json
+[tune] G23/CIM budget=1500 num_trials=8 optuna_trials=300
+[tune] first trial (warm start) mean = 13302.8
+[tune] best mean weighted cut = 13304.2 (bks=13344, gap_mean=39.8)
+[tune] best params: {
+ "kappa": 230.33686956419044,
+ "L": 0.012628256595730702,
+ "gamma": 26.448090398807945,
+ "eta": 0.1991954700994872,
+ "bandwidth": 1000000000.0,
+ "photon_energy": 6.6e-20,
+ "dP_per_round": 4.924621325836987e-05,
+ "coupling": -0.05673889325439938
+}
+[tune] saved ¨ results/2026-12-06/cim_tune/v1_rounds1500_new4/params.json
+DONE

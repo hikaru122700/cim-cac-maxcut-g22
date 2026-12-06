@@ -11,6 +11,8 @@
 from __future__ import annotations
 
 import json
+
+import numpy as np
 from datetime import date
 from pathlib import Path
 
@@ -58,9 +60,15 @@ def style(ax) -> None:
 
 def plot_valley(out: Path) -> None:
     """CIM の上位の解のうち、その問題の近傍の半径より内側にある割合。"""
+    # 2026-12-06 訂正:neighborhood_radius の share_in_radius は float32 の距離を d < r で比べており、
+    # r ちょうど(K2000 で 6 本)の判定が丸めで揺れていた。半径は「その距離から始めても戻る」最大の d なので、
+    # d ≤ r を近傍内とし、刻み(1/n)より十分小さい TOL を足して比べる。
     names = list(RADIUS_RUNS)
-    sums = [load(RADIUS / RADIUS_RUNS[g]) for g in names]
-    vals = [100 * s["cim"]["share_in_radius"] for s in sums]
+    vals = []
+    for g in names:
+        r = load(RADIUS / RADIUS_RUNS[g])["radius"]
+        d = np.load(VALLEY / RUNS[g] / "raw.npz")["d_cim_start"].astype(np.float64)
+        vals.append(100 * float(np.mean(d <= r + 1e-6)))
     fig, ax = plt.subplots(figsize=(6, 4.6))
     bars = ax.bar(names, vals, color=[RED if g == "G22" else GRAY for g in names], width=0.6)
     for b, v in zip(bars, vals):
