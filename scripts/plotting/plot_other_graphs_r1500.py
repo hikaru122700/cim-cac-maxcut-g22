@@ -248,13 +248,13 @@ def plot_d_box(out: Path) -> None:
 
 def plot_d_box_raw(out: Path) -> None:
     """CIM の出力と最良解の距離 d:選抜なし(各 256 本の seed 順の先頭 16 本、白)と選抜あり(カット値の上位 16 本、灰)を
-    問題ごとに並べた箱ひげ。箱は 25〜75%、中の線は中央値、ひげは 5〜95%。黒の破線は問題ごとの近傍の大きさ。"""
+    問題ごとに並べた箱ひげ。箱は 25〜75%、中の線は中央値、ひげは最小値〜最大値(2026-12-07 に 5〜95% から変更)。黒の破線は問題ごとの近傍の大きさ。"""
     names = list(RUNS)
     fig, ax = plt.subplots(figsize=(6, 4.6))
     w = 0.34
     for key, dx, face, lab in (("d_cim_raw", -0.19, "white", "選抜なし"), ("d_cim_start", 0.19, GRAY, "選抜あり")):
         data = [np.load(VALLEY / RUNS[g] / "raw.npz")[key].astype(np.float64) for g in names]
-        ax.boxplot(data, positions=[i + dx for i in range(len(names))], widths=w, whis=(5, 95), showfliers=False,
+        ax.boxplot(data, positions=[i + dx for i in range(len(names))], widths=w, whis=(0, 100), showfliers=False,
                    patch_artist=True, boxprops={"facecolor": face, "edgecolor": BLACK, "lw": 1.5},
                    medianprops={"color": BLACK, "lw": 3}, whiskerprops={"lw": 1.5}, capprops={"lw": 1.5})
         ax.bar([0], [0], color=face, edgecolor=BLACK, label=lab)          # 凡例用(高さ 0)
