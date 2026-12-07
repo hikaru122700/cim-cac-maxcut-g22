@@ -33,6 +33,7 @@ RADIUS_RUNS = {"G22": "v2_G22_runs1600", "G55": "v3_G55_runs1600", "G70": "v4_G7
 FAIR = Path("results/2026-12-06/fair_random_start/v1_4graphs_S5000")
 PUMP_RUNS = {"G55": "v4_G55_P10_R1500_slow1-2-4-8", "G70": "v5_G70_P10_R1500_slow1-2-4-8"}
 RED, GRAY, BLACK = "#FF0000", "#9a9a9a", "#000000"
+XCAT = 30   # 棒グラフの列名(問題名)の大きさ。スライドで縮めても読めるように(2026-12-07)
 
 plt.rcParams.update({
     "font.family": "Yu Gothic", "axes.unicode_minus": False,
@@ -76,6 +77,7 @@ def plot_valley(out: Path) -> None:
         ax.text(b.get_x() + b.get_width() / 2, v + 2, f"{v:.1f}%", ha="center", fontsize=18)
     ax.set_ylim(0, 115)
     ax.set_ylabel("近傍内の割合 [%]")
+    ax.tick_params(axis="x", labelsize=XCAT)
     style(ax)
     fig.tight_layout()
     fig.savefig(out / "valley.png", dpi=200)
@@ -152,6 +154,7 @@ def plot_sa_gap(out: Path) -> None:
             ax.text(b.get_x() + b.get_width() / 2, b.get_height() + 0.03, f"{b.get_height():.2f}",
                     ha="center", fontsize=13)
     ax.set_xticks(list(x), names)
+    ax.tick_params(axis="x", labelsize=XCAT)
     ax.set_ylim(0, 1.1)
     ax.set_ylabel("BKS とのずれ [%]")
     ax.legend(loc="upper left", frameon=False)
