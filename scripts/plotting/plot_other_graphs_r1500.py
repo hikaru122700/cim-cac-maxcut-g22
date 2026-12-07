@@ -107,6 +107,33 @@ def plot_radius(out: Path) -> None:
     plt.close(fig)
 
 
+def plot_radius_d(out: Path) -> None:
+    """最良解を d 崩して SA:最終解と最良解の距離 d の中央値そのもの。☆は近傍の大きさ(1.1 倍以内に収まる最大の d)。"""
+    fig, ax = plt.subplots(figsize=(6, 4.6))
+    colors = {"G22": RED, "G55": GRAY, "G70": BLACK, "K2000": "#5a5a5a"}
+    styles = {"G22": "o-", "G55": "s-", "G70": "^-", "K2000": "D--"}
+    label_dy = {"G22": 0.0, "G55": -0.012, "G70": 0.0, "K2000": 0.014}
+    for g, run in RADIUS_RUNS.items():
+        s = load(RADIUS / run)
+        ds = [float(k) for k in s["b2"]]
+        fd = [v["final_d"]["median"] for v in s["b2"].values()]
+        ax.plot(ds, fd, styles[g], color=colors[g], lw=2, ms=6)
+        r = s["radius"]
+        k = min(range(len(ds)), key=lambda i: abs(ds[i] - r))
+        ax.plot(ds[k], fd[k], "*", color=colors[g], ms=22, mec="white", mew=1.0, zorder=5)
+        ax.text(ds[-1] + 0.012, fd[-1] + label_dy[g], g, color=colors[g], fontsize=20, va="center")
+    ax.plot([], [], "*", color=BLACK, ms=18, label="近傍の大きさ")
+    ax.legend(loc="upper left", frameon=False, handletextpad=0.2)
+    ax.set_xlim(0.03, 0.5)
+    ax.set_ylim(0, 0.4)
+    ax.set_xlabel("開始解の距離 d")
+    ax.set_ylabel("最終解の距離 d")
+    style(ax)
+    fig.tight_layout()
+    fig.savefig(out / "radius_d.png", dpi=200)
+    plt.close(fig)
+
+
 def plot_sa_gap(out: Path) -> None:
     names = list(RUNS)
     st = [load(VALLEY / RUNS[g])["results"]["starts"] for g in names]
@@ -160,12 +187,18 @@ def plot_slow(out: Path) -> None:
     plt.close(fig)
 
 
+PLOTS = {"valley": plot_valley, "radius": plot_radius, "radius_d": plot_radius_d, "sa_gap": plot_sa_gap,
+         "slow": plot_slow}
+
+
 def main() -> None:
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--only", nargs="*", choices=tuple(PLOTS), help="描く図(省略時は全部)")
+    args = ap.parse_args()
     out = out_dir()
-    plot_valley(out)
-    plot_radius(out)
-    plot_sa_gap(out)
-    plot_slow(out)
+    for name in args.only or PLOTS:
+        PLOTS[name](out)
     print(out)
 
 
