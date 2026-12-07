@@ -160,7 +160,7 @@ def plot_sa_gap(out: Path) -> None:
     ax.tick_params(axis="x", labelsize=XCAT)
     ax.set_ylim(0, 1.4)
     ax.set_yticks([0, 0.2, 0.4, 0.6, 0.8, 1.0])
-    ax.set_ylabel("BKS とのずれ [%]")
+    ax.set_ylabel("gap [%]")   # 「ずれ」と書かない(2026-12-07)
     ax.legend(loc="upper left", frameon=False)
     style(ax)
     fig.tight_layout()
