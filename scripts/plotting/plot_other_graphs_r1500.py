@@ -194,7 +194,34 @@ def plot_slow(out: Path) -> None:
     plt.close(fig)
 
 
-PLOTS = {"valley": plot_valley, "radius": plot_radius, "radius_d": plot_radius_d, "sa_gap": plot_sa_gap,
+def plot_d_hist(out: Path) -> None:
+    """CIM の出力(各プールのカット値の上位 16 本)と最良解の距離 d の分布。問題ごとに 1 段、破線は近傍の大きさ。"""
+    names = list(RUNS)
+    bins = np.arange(0, 0.5 + 1e-9, 0.02)
+    fig, axes = plt.subplots(len(names), 1, figsize=(6, 5.0), sharex=True)
+    for ax, g in zip(axes, names):
+        d = np.load(VALLEY / RUNS[g] / "raw.npz")["d_cim_start"].astype(np.float64)
+        w = np.full(d.size, 100.0 / d.size)
+        ax.hist(d, bins=bins, weights=w, color=RED if g == "G22" else GRAY, edgecolor="white", lw=0.5)
+        r = load(RADIUS / RADIUS_RUNS[g])["radius"]
+        ax.axvline(r, ymax=0.3 if g == "G22" else 1.0, color=BLACK, ls="--", lw=2)   # G22 は凡例と重ねない
+        ax.text(0.01, 0.95, g, transform=ax.transAxes, ha="left", va="top", fontsize=26)
+        ax.set_ylim(0, 45)
+        ax.set_yticks([0, 40])
+        style(ax)
+    axes[0].plot([], [], "--", color=BLACK, lw=2, label="近傍の大きさ")
+    axes[0].legend(loc="upper right", bbox_to_anchor=(1.0, 1.04), frameon=False, handlelength=1.2, handletextpad=0.3,
+                   fontsize=20, facecolor="white", framealpha=1)
+    axes[-1].set_xlim(0, 0.5)
+    axes[-1].set_xticks([0.1, 0.2, 0.3, 0.4, 0.5])
+    axes[-1].set_xlabel("最良解との距離 d")
+    fig.supylabel("割合 [%]", fontsize=22)
+    fig.tight_layout(h_pad=0.2)
+    fig.savefig(out / "d_hist.png", dpi=200)
+    plt.close(fig)
+
+
+PLOTS = {"d_hist": plot_d_hist, "valley": plot_valley, "radius": plot_radius, "radius_d": plot_radius_d, "sa_gap": plot_sa_gap,
          "slow": plot_slow}
 
 
