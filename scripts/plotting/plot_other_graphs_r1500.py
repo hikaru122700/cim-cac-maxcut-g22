@@ -38,7 +38,7 @@ XCAT = 30   # 棒グラフの列名(問題名)の大きさ。スライドで縮�
 plt.rcParams.update({
     "font.family": "Yu Gothic", "axes.unicode_minus": False,
     "axes.labelsize": 22, "axes.titlesize": 22, "legend.fontsize": 20,
-    "xtick.labelsize": 20, "ytick.labelsize": 16, "font.size": 16,
+    "xtick.labelsize": 22, "ytick.labelsize": 22, "font.size": 22,   # 3.15 インチに縮めても 9pt 以上(2026-12-07)
 })
 
 
@@ -74,8 +74,9 @@ def plot_valley(out: Path) -> None:
     fig, ax = plt.subplots(figsize=(6, 4.6))
     bars = ax.bar(names, vals, color=[RED if g == "G22" else GRAY for g in names], width=0.6)
     for b, v in zip(bars, vals):
-        ax.text(b.get_x() + b.get_width() / 2, v + 2, f"{v:.1f}%", ha="center", fontsize=18)
+        ax.text(b.get_x() + b.get_width() / 2, v + 2, f"{v:.1f}%", ha="center", fontsize=22)
     ax.set_ylim(0, 115)
+    ax.set_yticks([0, 20, 40, 60, 80, 100])
     ax.set_ylabel("近傍内の割合 [%]")
     ax.tick_params(axis="x", labelsize=XCAT)
     style(ax)
@@ -123,11 +124,13 @@ def plot_radius_d(out: Path) -> None:
         r = s["radius"]
         k = min(range(len(ds)), key=lambda i: abs(ds[i] - r))
         ax.plot(ds[k], fd[k], "*", color=colors[g], ms=22, mec="white", mew=1.0, zorder=5)
-        ax.text(ds[-1] + 0.012, fd[-1] + label_dy[g], g, color=colors[g], fontsize=20, va="center")
+        ax.text(ds[-1] + 0.012, fd[-1] + label_dy[g], g, color=colors[g], fontsize=22, va="center")
     ax.plot([], [], "*", color=BLACK, ms=18, label="近傍の大きさ")
     ax.legend(loc="upper left", frameon=False, handletextpad=0.2)
-    ax.set_xlim(0.03, 0.5)
+    ax.set_xlim(0.03, 0.57)
+    ax.set_xticks([0.1, 0.2, 0.3, 0.4])
     ax.set_ylim(0, 0.4)
+    ax.set_yticks([0, 0.1, 0.2, 0.3, 0.4])
     ax.set_xlabel("開始解の距離 d")
     ax.set_ylabel("最終解の距離 d")
     style(ax)
@@ -149,13 +152,14 @@ def plot_sa_gap(out: Path) -> None:
     w = 0.38
     b1 = ax.bar([i - w / 2 for i in x], cim, w, color=RED, label="CIM の解から")
     b2 = ax.bar([i + w / 2 for i in x], rnd, w, color=GRAY, label="ランダムから")
-    for bs in (b1, b2):
-        for b in bs:
-            ax.text(b.get_x() + b.get_width() / 2, b.get_height() + 0.03, f"{b.get_height():.2f}",
-                    ha="center", fontsize=13)
+    for c, r, bc, br in zip(cim, rnd, b1, b2):      # 高さが近い組は、右の数字を上にずらして重ねない
+        ax.text(bc.get_x() + bc.get_width() / 2, c + 0.03, f"{c:.2f}", ha="center", fontsize=20)
+        yr = max(r, c + 0.15) if abs(r - c) < 0.15 else r
+        ax.text(br.get_x() + br.get_width() / 2, yr + 0.03, f"{r:.2f}", ha="center", fontsize=20)
     ax.set_xticks(list(x), names)
     ax.tick_params(axis="x", labelsize=XCAT)
-    ax.set_ylim(0, 1.1)
+    ax.set_ylim(0, 1.4)
+    ax.set_yticks([0, 0.2, 0.4, 0.6, 0.8, 1.0])
     ax.set_ylabel("BKS とのずれ [%]")
     ax.legend(loc="upper left", frameon=False)
     style(ax)
