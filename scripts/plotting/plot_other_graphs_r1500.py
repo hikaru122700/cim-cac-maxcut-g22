@@ -202,7 +202,7 @@ def plot_d_hist(out: Path) -> None:
     for ax, g in zip(axes, names):
         d = np.load(VALLEY / RUNS[g] / "raw.npz")["d_cim_start"].astype(np.float64)
         w = np.full(d.size, 100.0 / d.size)
-        ax.hist(d, bins=bins, weights=w, color=RED if g == "G22" else GRAY, edgecolor="white", lw=0.5)
+        ax.hist(d, bins=bins, weights=w, color=GRAY, edgecolor="white", lw=0.5)   # 4 問題とも同じ灰色(2026-12-07)
         r = load(RADIUS / RADIUS_RUNS[g])["radius"]
         ax.axvline(r, ymax=0.3 if g == "G22" else 1.0, color=BLACK, ls="--", lw=2)   # G22 は凡例と重ねない
         ax.text(0.01, 0.95, g, transform=ax.transAxes, ha="left", va="top", fontsize=26)
@@ -221,7 +221,32 @@ def plot_d_hist(out: Path) -> None:
     plt.close(fig)
 
 
-PLOTS = {"d_hist": plot_d_hist, "valley": plot_valley, "radius": plot_radius, "radius_d": plot_radius_d, "sa_gap": plot_sa_gap,
+def plot_d_box(out: Path) -> None:
+    """CIM の出力(各プールのカット値の上位 16 本)と最良解の距離 d の分布を、問題ごとの箱ひげで 1 枚に。
+    箱は 25〜75%、中の線は中央値、ひげは 5〜95%。横線(黒の破線)は問題ごとの近傍の大きさ。4 問題とも灰色。"""
+    names = list(RUNS)
+    data = [np.load(VALLEY / RUNS[g] / "raw.npz")["d_cim_start"].astype(np.float64) for g in names]
+    fig, ax = plt.subplots(figsize=(6, 4.6))
+    ax.boxplot(data, positions=range(len(names)), widths=0.55, whis=(5, 95), showfliers=False, patch_artist=True,
+               boxprops={"facecolor": GRAY, "edgecolor": BLACK, "lw": 1.5},
+               medianprops={"color": BLACK, "lw": 3}, whiskerprops={"lw": 1.5}, capprops={"lw": 1.5})
+    for i, g in enumerate(names):
+        r = load(RADIUS / RADIUS_RUNS[g])["radius"]
+        ax.plot([i - 0.42, i + 0.42], [r, r], "--", color=BLACK, lw=2.5, label="近傍の大きさ" if i == 0 else None)
+    ax.set_xticks(range(len(names)), names)
+    ax.tick_params(axis="x", labelsize=XCAT)
+    ax.set_xlim(-0.6, len(names) - 0.4)
+    ax.set_ylim(0, 0.6)
+    ax.set_yticks([0, 0.1, 0.2, 0.3, 0.4, 0.5])
+    ax.set_ylabel("最良解との距離 d")
+    ax.legend(loc="upper left", frameon=False, handlelength=1.5)
+    style(ax)
+    fig.tight_layout()
+    fig.savefig(out / "d_box.png", dpi=200)
+    plt.close(fig)
+
+
+PLOTS = {"d_box": plot_d_box, "d_hist": plot_d_hist, "valley": plot_valley, "radius": plot_radius, "radius_d": plot_radius_d, "sa_gap": plot_sa_gap,
          "slow": plot_slow}
 
 
