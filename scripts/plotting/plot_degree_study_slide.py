@@ -73,7 +73,7 @@ def main() -> None:
         raise SystemExit(f"rank14 が 14 問題でない: {len(items)}")
     out = out_dir()
     panel(items, "degree", "平均次数の小さい順 →", out / "rank_degree_slide.png", legend=True)
-    panel(items, "b10", "b10 の小さい順 →", out / "rank_b10_slide.png", legend=False)
+    panel(items, "b10", "上位固有ベクトルの割合の小さい順 →", out / "rank_b10_slide.png", legend=False)
     (out / "source.json").write_text(json.dumps({"values": str(src.relative_to(ROOT)),
                                                  "spearman_d_cim": v["spearman_d_cim"]}, ensure_ascii=False,
                                                 indent=1), encoding="utf-8")
