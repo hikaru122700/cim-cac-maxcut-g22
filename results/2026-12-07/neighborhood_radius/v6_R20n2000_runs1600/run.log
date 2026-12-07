@@ -1,0 +1,17 @@
+R20n2000: n=2000, refs 9, SA T0=2.0 sweeps=5000, from results\2026-12-07\valley_other_graphs\v7_R20n2000_P100_ref960_B1600_T2_R1500
+B2 d=0.05: final 0.1252% ± 0.0028, final d median 0.213 (26s)
+B2 d=0.10: final 0.1241% ± 0.0029, final d median 0.212 (26s)
+B2 d=0.12: final 0.1248% ± 0.0029, final d median 0.215 (25s)
+B2 d=0.15: final 0.1251% ± 0.0029, final d median 0.214 (26s)
+B2 d=0.17: final 0.1279% ± 0.0029, final d median 0.222 (26s)
+B2 d=0.20: final 0.1247% ± 0.0030, final d median 0.216 (26s)
+B2 d=0.23: final 0.1238% ± 0.0028, final d median 0.222 (26s)
+B2 d=0.25: final 0.1288% ± 0.0030, final d median 0.235 (26s)
+B2 d=0.28: final 0.1312% ± 0.0029, final d median 0.241 (26s)
+B2 d=0.30: final 0.1338% ± 0.0031, final d median 0.255 (25s)
+B2 d=0.33: final 0.1351% ± 0.0030, final d median 0.279 (26s)
+B2 d=0.35: final 0.1371% ± 0.0031, final d median 0.292 (26s)
+B2 d=0.38: final 0.1424% ± 0.0031, final d median 0.317 (25s)
+B2 d=0.40: final 0.1448% ± 0.0032, final d median 0.332 (26s)
+radius 0.225 (final d median <= 0.234); CIM top1600: d < radius 24.5%, d < 0.3 24.9%
+saved: C:\Users\owner\igarashi\cim-cac-maxcut-g22\results\2026-12-07\neighborhood_radius\v6_R20n2000_runs1600

@@ -148,5 +148,56 @@
   "good_run": "results/2026-12-07/good_solution_spread/v5_B5_R960",
   "preosc_run": "results/2026-12-07/cim_preosc_modes/v5_B5_runs64_R1500",
   "near_run": "results/2026-12-07/cim_near_good/v1_R3_R5_R10_R40_G22pm_B5_R1500"
+ },
+ "R20n800": {
+  "kind": "random, size study",
+  "avg_degree": 20,
+  "weighted": false,
+  "path": "input/degree/R20n800.txt",
+  "n": 800,
+  "seed": 20261214,
+  "t_start": 2.0,
+  "t_start_means": {
+   "0.5": 5267.583333333333,
+   "1.0": 5296.75,
+   "2.0": 5304.1875
+  },
+  "bks": 5313,
+  "bks_source": "max of 96 SA runs x 42104 sweeps at T0=2",
+  "edges": 8000
+ },
+ "R20n2000": {
+  "kind": "random, size study",
+  "avg_degree": 20,
+  "weighted": false,
+  "path": "input/degree/R20n2000.txt",
+  "n": 2000,
+  "seed": 20261215,
+  "t_start": 2.0,
+  "t_start_means": {
+   "0.5": 13218.854166666666,
+   "1.0": 13290.229166666666,
+   "2.0": 13324.479166666666
+  },
+  "bks": 13343,
+  "bks_source": "max of 96 SA runs x 42104 sweeps at T0=2",
+  "edges": 20000
+ },
+ "R20n5000": {
+  "kind": "random, size study",
+  "avg_degree": 20,
+  "weighted": false,
+  "path": "input/degree/R20n5000.txt",
+  "n": 5000,
+  "seed": 20261216,
+  "t_start": 2.0,
+  "t_start_means": {
+   "0.5": 33061.416666666664,
+   "1.0": 33237.6875,
+   "2.0": 33326.291666666664
+  },
+  "bks": 33396,
+  "bks_source": "max of 96 SA runs x 42104 sweeps at T0=2",
+  "edges": 50000
  }
 }

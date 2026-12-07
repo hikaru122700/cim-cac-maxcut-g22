@@ -1,0 +1,32 @@
+{
+ "R20n800": {
+  "valley_run": "results\\2026-12-07\\valley_other_graphs\\v6_R20n800_P100_ref960_B1600_T2_R1500",
+  "radius_run": "results\\2026-12-07\\neighborhood_radius\\v5_R20n800_runs1600",
+  "radius": 0.4,
+  "d_median": 0.20499998331069946,
+  "d_min": 0.003750026226043701,
+  "d_max": 0.4399999976158142,
+  "in_pct": 96.8125,
+  "n_runs": 1600
+ },
+ "R20n2000": {
+  "valley_run": "results\\2026-12-07\\valley_other_graphs\\v7_R20n2000_P100_ref960_B1600_T2_R1500",
+  "radius_run": "results\\2026-12-07\\neighborhood_radius\\v6_R20n2000_runs1600",
+  "radius": 0.225,
+  "d_median": 0.3785000145435333,
+  "d_min": 0.03549998998641968,
+  "d_max": 0.44950002431869507,
+  "in_pct": 24.5625,
+  "n_runs": 1600
+ },
+ "R20n5000": {
+  "valley_run": "results\\2026-12-07\\valley_other_graphs\\v8_R20n5000_P100_ref960_B1600_T2_R1500",
+  "radius_run": "results\\2026-12-07\\neighborhood_radius\\v7_R20n5000_runs1600",
+  "radius": 0.375,
+  "d_median": 0.3630000054836273,
+  "d_min": 0.16360002756118774,
+  "d_max": 0.5,
+  "in_pct": 61.0625,
+  "n_runs": 1600
+ }
+}

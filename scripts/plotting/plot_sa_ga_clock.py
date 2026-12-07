@@ -67,10 +67,14 @@ def ga_curve(hist: np.ndarray, bks: float, pop: int, ts: int, offset: float, gma
 
 
 def main() -> None:
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--compact", action="store_true", help="スライドの下半分(幅 5.75 インチ)に貼る小さい版")
+    compact = ap.parse_args().compact
     meta = json.loads((GA_RUN / "meta.json").read_text(encoding="utf-8"))
     pop = meta["pop"]
     out = out_dir()
-    fig, axes = plt.subplots(2, 2, figsize=(13, 9.5))
+    fig, axes = plt.subplots(2, 2, figsize=(8.6, 4.9) if compact else (13, 9.5))
     values = {}
     for ax, g in zip(axes.ravel(), SA_RUNS):
         sa = json.loads((SA_DIR / SA_RUNS[g] / "summary.json").read_text(encoding="utf-8"))
@@ -92,9 +96,14 @@ def main() -> None:
         ax.plot(x_gc, y_gc, "-", color=RED, lw=3.5, alpha=0.6, label="CIM 40 本 → 上位 10 + GA")
         ax.set_xscale("log")
         ax.set_yscale("log")
-        ax.set_title(g)
+        if compact:
+            ax.text(0.97, 0.93, g, transform=ax.transAxes, ha="right", va="top", fontsize=20)
+            ax.tick_params(labelsize=15)
+        else:
+            ax.set_title(g)
         lo, hi = ax.get_ylim()
-        ticks = [t for t in (0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 4) if lo <= t <= hi]
+        cand = (0.01, 0.05, 0.2, 0.5, 1, 2, 4) if compact else (0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 4)
+        ticks = [t for t in cand if lo <= t <= hi]
         ax.yaxis.set_major_locator(matplotlib.ticker.FixedLocator(ticks))
         ax.yaxis.set_major_formatter(matplotlib.ticker.FormatStrFormatter("%g"))
         ax.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
@@ -103,13 +112,18 @@ def main() -> None:
         values[g] = {"sa_only": dict(zip(map(str, x_sa_long), y_sa_long)), "cim_plus_sa": dict(zip(map(str, x_sa), y_cs)),
                      "ga_random": {"x": x_gr, "y": y_gr}, "ga_cim40to10": {"x": x_gc, "y": y_gc}, "ts_iters": ts}
     for ax in axes[1]:
-        ax.set_xlabel("クロック数 / N")
+        ax.set_xlabel("クロック数 / N", fontsize=18 if compact else None)
     for ax in axes[:, 0]:
-        ax.set_ylabel("gap [%]")
+        ax.set_ylabel("gap [%]", fontsize=18 if compact else None)
+    if compact:
+        for ax in axes[0]:
+            ax.tick_params(labelbottom=False)
+    fig.align_ylabels(axes[:, 0])
     h, lab = axes[0, 0].get_legend_handles_labels()
-    fig.legend(h, lab, loc="upper center", ncol=2, frameon=False, fontsize=20, handlelength=2.0, columnspacing=1.2)
-    fig.tight_layout(rect=(0, 0, 1, 0.88))
-    fig.savefig(out / "sa_ga_clock.png", dpi=200)
+    fig.legend(h, lab, loc="upper center", ncol=2, frameon=False, fontsize=17 if compact else 20,
+               handlelength=2.0, columnspacing=1.2)
+    fig.tight_layout(rect=(0, 0, 1, 0.83 if compact else 0.88), h_pad=0.3 if compact else None)
+    fig.savefig(out / ("sa_ga_clock_compact.png" if compact else "sa_ga_clock.png"), dpi=200)
     plt.close(fig)
     (out / "values.json").write_text(json.dumps(values, indent=1, ensure_ascii=False), encoding="utf-8")
     print(out)
