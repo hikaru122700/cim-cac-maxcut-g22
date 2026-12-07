@@ -1,0 +1,6 @@
+G70: n=10000, CIM starts 1600 (gap mean 0.9839%), SA T0 0.5 (pool T0 0.5), valley run results\2026-11-30\valley_other_graphs\v8_G70_P100_ref960_B1600_T0p5_R1500
+pool: 19200 SA from random, gap mean 0.9226% (best 0.5213%) (2264s)
+matched: |cut diff| mean 0.000, max 0, exact 1.000, signed mean (SA − CIM) +0.000
+SA from matched SA starts: gap mean 0.7958% (200s)
+final gap: CIM start 0.6314% vs matched SA start 0.7958%; CIM − SA +15.77 cut [+15.17, +16.36], group p 3.89e-18, run p 1.50e-226
+saved: C:\Users\owner\igarashi\cim-cac-maxcut-g22\results\2026-12-07\sa_matched_start_graphs\v4_G70_pool19200_T0p5
