@@ -246,7 +246,38 @@ def plot_d_box(out: Path) -> None:
     plt.close(fig)
 
 
-PLOTS = {"d_box": plot_d_box, "d_hist": plot_d_hist, "valley": plot_valley, "radius": plot_radius, "radius_d": plot_radius_d, "sa_gap": plot_sa_gap,
+def plot_d_box_raw(out: Path) -> None:
+    """CIM の出力と最良解の距離 d:選抜なし(各 256 本の seed 順の先頭 16 本、白)と選抜あり(カット値の上位 16 本、灰)を
+    問題ごとに並べた箱ひげ。箱は 25〜75%、中の線は中央値、ひげは 5〜95%。黒の破線は問題ごとの近傍の大きさ。"""
+    names = list(RUNS)
+    fig, ax = plt.subplots(figsize=(6, 4.6))
+    w = 0.34
+    for key, dx, face, lab in (("d_cim_raw", -0.19, "white", "選抜なし"), ("d_cim_start", 0.19, GRAY, "選抜あり")):
+        data = [np.load(VALLEY / RUNS[g] / "raw.npz")[key].astype(np.float64) for g in names]
+        ax.boxplot(data, positions=[i + dx for i in range(len(names))], widths=w, whis=(5, 95), showfliers=False,
+                   patch_artist=True, boxprops={"facecolor": face, "edgecolor": BLACK, "lw": 1.5},
+                   medianprops={"color": BLACK, "lw": 3}, whiskerprops={"lw": 1.5}, capprops={"lw": 1.5})
+        ax.bar([0], [0], color=face, edgecolor=BLACK, label=lab)          # 凡例用(高さ 0)
+    for i, g in enumerate(names):
+        r = load(RADIUS / RADIUS_RUNS[g])["radius"]
+        ax.plot([i - 0.45, i + 0.45], [r, r], "--", color=BLACK, lw=2.5, label="近傍の大きさ" if i == 0 else None)
+    ax.set_xticks(range(len(names)), names)
+    ax.tick_params(axis="x", labelsize=26)
+    ax.set_xlim(-0.6, len(names) - 0.4)
+    ax.set_ylim(0, 0.78)
+    ax.set_yticks([0, 0.1, 0.2, 0.3, 0.4, 0.5])
+    ax.set_ylabel("最良解との距離 d")
+    h, l = ax.get_legend_handles_labels()
+    order = [l.index(k) for k in ("選抜なし", "選抜あり", "近傍の大きさ")]
+    ax.legend([h[i] for i in order], [l[i] for i in order], loc="upper left", frameon=False, ncol=2,
+              handlelength=1.2, handletextpad=0.3, columnspacing=0.8, fontsize=20, borderaxespad=0.2)
+    style(ax)
+    fig.tight_layout()
+    fig.savefig(out / "d_box_raw.png", dpi=200)
+    plt.close(fig)
+
+
+PLOTS = {"d_box_raw": plot_d_box_raw, "d_box": plot_d_box, "d_hist": plot_d_hist, "valley": plot_valley, "radius": plot_radius, "radius_d": plot_radius_d, "sa_gap": plot_sa_gap,
          "slow": plot_slow}
 
 
