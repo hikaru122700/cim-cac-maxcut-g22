@@ -74,7 +74,7 @@ def main() -> None:
     meta = json.loads((GA_RUN / "meta.json").read_text(encoding="utf-8"))
     pop = meta["pop"]
     out = out_dir()
-    fig, axes = plt.subplots(2, 2, figsize=(8.6, 4.9) if compact else (13, 9.5))
+    fig, axes = plt.subplots(2, 2, figsize=(8.6, 4.5) if compact else (13, 9.5))
     values = {}
     for ax, g in zip(axes.ravel(), SA_RUNS):
         sa = json.loads((SA_DIR / SA_RUNS[g] / "summary.json").read_text(encoding="utf-8"))
@@ -97,8 +97,8 @@ def main() -> None:
         ax.set_xscale("log")
         ax.set_yscale("log")
         if compact:
-            ax.text(0.97, 0.93, g, transform=ax.transAxes, ha="right", va="top", fontsize=20)
-            ax.tick_params(labelsize=15)
+            ax.text(0.97, 0.93, g, transform=ax.transAxes, ha="right", va="top", fontsize=21)
+            ax.tick_params(labelsize=17)  # 幅 5 インチに縮めても 9pt 以上
         else:
             ax.set_title(g)
         lo, hi = ax.get_ylim()
@@ -112,15 +112,15 @@ def main() -> None:
         values[g] = {"sa_only": dict(zip(map(str, x_sa_long), y_sa_long)), "cim_plus_sa": dict(zip(map(str, x_sa), y_cs)),
                      "ga_random": {"x": x_gr, "y": y_gr}, "ga_cim40to10": {"x": x_gc, "y": y_gc}, "ts_iters": ts}
     for ax in axes[1]:
-        ax.set_xlabel("クロック数 / N", fontsize=18 if compact else None)
+        ax.set_xlabel("クロック数 / N", fontsize=19 if compact else None)
     for ax in axes[:, 0]:
-        ax.set_ylabel("gap [%]", fontsize=18 if compact else None)
+        ax.set_ylabel("gap [%]", fontsize=19 if compact else None)
     if compact:
         for ax in axes[0]:
             ax.tick_params(labelbottom=False)
     fig.align_ylabels(axes[:, 0])
     h, lab = axes[0, 0].get_legend_handles_labels()
-    fig.legend(h, lab, loc="upper center", ncol=2, frameon=False, fontsize=17 if compact else 20,
+    fig.legend(h, lab, loc="upper center", ncol=2, frameon=False, fontsize=18 if compact else 20,
                handlelength=2.0, columnspacing=1.2)
     fig.tight_layout(rect=(0, 0, 1, 0.83 if compact else 0.88), h_pad=0.3 if compact else None)
     fig.savefig(out / ("sa_ga_clock_compact.png" if compact else "sa_ga_clock.png"), dpi=200)

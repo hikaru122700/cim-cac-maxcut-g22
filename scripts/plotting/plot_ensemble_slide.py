@@ -22,7 +22,7 @@ from scipy.stats import spearmanr  # noqa: E402
 EXPERIMENT_KIND = "plot_ensemble_slide"
 plt.rcParams.update({
     "font.family": "Yu Gothic", "axes.unicode_minus": False,
-    "axes.labelsize": 24, "axes.titlesize": 24, "xtick.labelsize": 20, "ytick.labelsize": 20, "font.size": 20,
+    "axes.labelsize": 26, "axes.titlesize": 26, "xtick.labelsize": 24, "ytick.labelsize": 24, "font.size": 24,
 })
 # 前もって決めていた特徴（k = 1・3・10・30 と、グラフの性質）。表示名は資料の言葉にそろえる
 FEATURES = [
@@ -32,11 +32,12 @@ FEATURES = [
     ("deg_sd", "次数のばらつき"),
     ("triangles", "三角形の数"),
     ("gap12", "固有値の間隔"),
+    ("sa_from_d005_final_d", "SA で戻した後の $d$"),  # 解きやすさの目安（最良解を 5% 崩して SA で戻した後の d）
 ]
 
 
 # 名前が重なる G23・G24・G26 は、点の左右に振り分ける
-LABEL_OFFSET = {"G23": (-46, 8), "G26": (8, 6), "G24": (-46, -22)}
+LABEL_OFFSET = {"G23": (-58, 8), "G26": (8, 6), "G24": (-58, -26)}
 
 
 def out_dir() -> Path:
@@ -53,16 +54,19 @@ def style(ax) -> None:
 
 
 def scatter(rows: list[dict], path: Path) -> None:
-    fig, ax = plt.subplots(figsize=(6.0, 4.6))
+    fig, ax = plt.subplots(figsize=(6.0, 4.4))
     for r in rows:
         g = r["graph"]
-        color = "#FF0000" if g == "G22" else ("#1f4e9c" if g.startswith("G") else "#9a9a9a")
+        color = "#000000" if g == "G22" else ("#1f4e9c" if g.startswith("G") else "#9a9a9a")
         ax.scatter(r["proj_top3"], r["cim_d_median"], s=110, color=color, zorder=3)
-        if g.startswith("G"):
+        if g in ("G22", "G25"):  # G23・G24・G26 は点が重なるので、名前は右下の注記にまとめる
             ax.annotate(g, (r["proj_top3"], r["cim_d_median"]), xytext=LABEL_OFFSET.get(g, (6, 4)), textcoords="offset points",
-                        fontsize=20, color=color)
+                        fontsize=24, color=color)
+    ax.text(0.97, 0.96, "青：G23〜G26", transform=ax.transAxes, ha="right", va="top", fontsize=24, color="#1f4e9c")
+    ax.text(0.97, 0.83, "灰：作った 15 個", transform=ax.transAxes, ha="right", va="top", fontsize=24, color="#7a7a7a")
+    ax.set_ylim(0.12, 0.58)  # 上に注記の場所を空ける
     ax.set_xlabel("上位 3 本の成分の割合")
-    ax.set_ylabel("CIM の解の $d$（中央値）")
+    ax.set_ylabel("CIM の解の $d$")
     style(ax)
     fig.tight_layout()
     fig.savefig(path, dpi=200)
@@ -75,18 +79,19 @@ def rho_bars(rows: list[dict], path: Path) -> list[dict]:
     for key, label in FEATURES:
         rho, p = spearmanr([r[key] for r in rows], y)
         stats.append({"feature": key, "label": label, "rho": float(rho), "p": float(p)})
-    fig, ax = plt.subplots(figsize=(6.0, 4.6))
+    fig, ax = plt.subplots(figsize=(7.0, 4.4))
     labels = [s["label"] for s in stats][::-1]
     vals = [s["rho"] for s in stats][::-1]
-    colors = ["#FF0000" if s["feature"] == "proj_top3" else "#9a9a9a" for s in stats][::-1]
+    colors = ["#1f4e9c" if s["feature"] == "proj_top3" else "#9a9a9a" for s in stats][::-1]
     bars = ax.barh(labels, vals, color=colors)
     for b, v in zip(bars, vals):
         inside = abs(v) > 0.5  # 長い棒は数字を棒の中に書き、項目名と重ねない
         x = v / 2 if inside else v + (0.03 if v >= 0 else -0.03)
-        ax.text(x, b.get_y() + b.get_height() / 2, f"{v:+.2f}", va="center", fontsize=20,
+        ax.text(x, b.get_y() + b.get_height() / 2, f"{v:+.2f}", va="center", fontsize=22,
                 ha="center" if inside else ("left" if v >= 0 else "right"), color="white" if inside else "black")
     ax.axvline(0, color="black", lw=1)
-    ax.set_xlim(-1, 1)
+    ax.set_xlim(-1.3, 1.3)
+    ax.set_xticks([-1, 0, 1])
     ax.set_xlabel("$d$ との順位相関")
     ax.tick_params(axis="y", labelsize=22)
     style(ax)
