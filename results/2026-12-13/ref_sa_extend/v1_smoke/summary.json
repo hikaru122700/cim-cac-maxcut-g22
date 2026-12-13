@@ -1,0 +1,22 @@
+{
+ "runs": 28,
+ "sweeps": 42104,
+ "rows": [
+  {
+   "graph": "G25",
+   "old_runs": 960,
+   "old_best": 13340.0,
+   "old_hits": 2,
+   "old_distinct": 2,
+   "new_runs": 28,
+   "new_best": 13332.0,
+   "new_hits_at_best": 0,
+   "new_hits_at_old_best": 0,
+   "best": 13340.0,
+   "improved": false,
+   "distinct_all": 2,
+   "distinct_new_only": 0,
+   "seconds": 7.7
+  }
+ ]
+}
