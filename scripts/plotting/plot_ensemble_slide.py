@@ -1,7 +1,7 @@
 """20 グラフの調査（ensemble_features）を、進捗報告のスライド用に 2 枚の図にする。
 
 python scripts/plotting/plot_ensemble_slide.py <ensemble_features の vN ディレクトリ>
-- scatter.png : 横軸 最良解のうち上位 3 本の固有ベクトルの成分の割合、縦軸 CIM の上位 16 本の d（中央値）
+- scatter.png : 横軸 最良解のうち、J の固有ベクトルを固有値の大きい順に並べた上位 3 本の向きにある成分の割合、縦軸 CIM の上位 16 本の d（中央値）
 - rho.png     : 特徴ごとの、CIM の d との順位相関（スピアマン、20 グラフ）
 出力は results/<今日>/plot_ensemble_slide/vN_slide/。
 """
@@ -26,9 +26,9 @@ plt.rcParams.update({
 })
 # 前もって決めていた特徴（k = 1・3・10・30 と、グラフの性質）。表示名は資料の言葉にそろえる
 FEATURES = [
-    ("proj_top3", "上位 3 本の割合"),
-    ("proj_top10", "上位 10 本の割合"),
-    ("proj_top30", "上位 30 本の割合"),
+    ("proj_top3", "固有ベクトル上位 3 本の割合"),
+    ("proj_top10", "固有ベクトル上位 10 本の割合"),
+    ("proj_top30", "固有ベクトル上位 30 本の割合"),
     ("deg_sd", "次数のばらつき"),
     ("triangles", "三角形の数"),
     ("gap12", "固有値の間隔"),
@@ -54,7 +54,7 @@ def style(ax) -> None:
 
 
 def scatter(rows: list[dict], path: Path) -> None:
-    fig, ax = plt.subplots(figsize=(6.0, 4.4))
+    fig, ax = plt.subplots(figsize=(8.0, 4.4))  # 順位相関の図を外し、横に広げる
     for r in rows:
         g = r["graph"]
         color = "#000000" if g == "G22" else ("#1f4e9c" if g.startswith("G") else "#9a9a9a")
@@ -65,7 +65,7 @@ def scatter(rows: list[dict], path: Path) -> None:
     ax.text(0.97, 0.96, "青：G23〜G26", transform=ax.transAxes, ha="right", va="top", fontsize=24, color="#1f4e9c")
     ax.text(0.97, 0.83, "灰：作った 15 個", transform=ax.transAxes, ha="right", va="top", fontsize=24, color="#7a7a7a")
     ax.set_ylim(0.12, 0.58)  # 上に注記の場所を空ける
-    ax.set_xlabel("上位 3 本の成分の割合")
+    ax.set_xlabel("$J$ の固有ベクトル上位 3 本の割合")
     ax.set_ylabel("CIM の解の $d$")
     style(ax)
     fig.tight_layout()
