@@ -9,6 +9,7 @@
   CIM 1 本 + SA         :検証9。CIM 1500 周 + SA S スイープ
   GA(ランダムから)      :検証11。集団 10、g 世代 → (10 + g) × ts
   CIM 40 本 → 上位 10 + GA :検証11。40 × 1500 + (10 + g) × ts
+  0 世代目より前(初期集団の各個体に TS を k 反復かけた途中)は ga_init_ts_curve:ランダム 10 k、CIM 40 × 1500 + 10 k。
 入力:results/2026-12-06/equal_clock_sa/v3〜v6、results/2026-12-06/ga_equal_clock/v1_*
 出力:results/<今日>/plot_sa_ga_clock/v{N}_slide/{sa_ga_clock.png, values.json}
 
@@ -37,6 +38,8 @@ SA_DIR = ROOT / "results" / "2026-12-06" / "equal_clock_sa"
 GA_RUN = ROOT / "results" / "2026-12-06" / "ga_equal_clock" / "v1_G22_G55_G70_K2000_pop10_k40_R1500"
 R_CIM, K_CIM = 1500, 40
 # ランダムな解からの短い SA(1〜1000 スイープ、検証9 と同じ初期解・T0 の選び方)
+# 初期集団に TS をかける途中(k 反復)の集団の最良値
+GA_INIT = ROOT / "results" / "2026-12-14" / "ga_init_ts_curve" / "v2_G22_G55_G70_K2000_pop10_k40" / "summary.json"
 SA_SHORT = ROOT / "results" / "2026-12-14" / "sa_short_random" / "v1_4g_sweeps1to1000" / "summary.json"
 # ランダムな解からの長い SA(42104 スイープ、T0 = 検証9 の SA だけと同じ T_ref)。最良解を集めた run の ref の最終 gap。
 SA_LONG = {"G22": "2026-11-30/valley_other_graphs/v6_G22_P100_ref960_B1600_T2_R1500",
@@ -79,6 +82,7 @@ def main() -> None:
     out = out_dir()
     fig, axes = plt.subplots(2, 2, figsize=(8.6, 4.5) if compact else (13, 9.5))
     short = json.loads(SA_SHORT.read_text(encoding="utf-8"))["graphs"]
+    ga_init = json.loads(GA_INIT.read_text(encoding="utf-8"))["graphs"]
     values = {}
     for ax, g in zip(axes.ravel(), SA_RUNS):
         sa = json.loads((SA_DIR / SA_RUNS[g] / "summary.json").read_text(encoding="utf-8"))
@@ -96,6 +100,13 @@ def main() -> None:
         gmax = meta["cim_gens"]
         x_gr, y_gr = ga_curve(z["random_history"], bks, pop, ts, 0.0, gmax)
         x_gc, y_gc = ga_curve(z["cim_cut_history"], bks, pop, ts, K_CIM * R_CIM, gmax)
+        # 0 世代目より前を足す(k = ts は 0 世代目と同じ点。ランダムの k = 0 は対数軸に描けない)
+        pre_r = [r for r in ga_init[g]["random"] if 0 < r["k"] < ts]
+        pre_c = [r for r in ga_init[g]["cim_cut"] if r["k"] < ts]
+        x_gr = [r["clocks_per_N"] for r in pre_r] + x_gr
+        y_gr = [r["gap_mean"] for r in pre_r] + y_gr
+        x_gc = [r["clocks_per_N"] for r in pre_c] + x_gc
+        y_gc = [r["gap_mean"] for r in pre_c] + y_gc
         ax.plot(x_sa_long, y_sa_long, "o--", color=GRAY, lw=2.5, ms=8, label="SA（ランダムから）")
         ax.plot(x_sa, y_cs, "o-", color=RED, lw=2.5, ms=8, label="CIM 1 本 + SA")
         ax.plot(x_gr, y_gr, "--", color=BLACK, lw=2.5, label="GA（ランダムから）")

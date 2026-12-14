@@ -1,0 +1,4 @@
+G22: CIM rerun matches (14s)
+G22 random: k=0 24.406%, k=1 24.294%, k=3 24.089%, k=10 23.450%, k=30 21.906%, k=100 17.765%, k=300 10.053%, k=1000 2.323%, k=3000 1.030%, k=10000 0.549%, k=35238 0.228% (6s, gen0 matches)
+G22 cim_cut: k=0 0.192%, k=1 0.190%, k=3 0.190%, k=10 0.190%, k=30 0.187%, k=100 0.184%, k=300 0.178%, k=1000 0.165%, k=3000 0.141%, k=10000 0.063%, k=35238 0.018% (0s, gen0 matches)
+saved C:\Users\owner\igarashi\cim-cac-maxcut-g22\results\2026-12-14\ga_init_ts_curve\v1_G22_pop10_k40
