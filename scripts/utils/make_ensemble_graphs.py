@@ -6,6 +6,7 @@ G22〜G26（G-set）はどれも 2000 頂点・19990 辺・重み 1 の一様ラ
 最良のカット値（bks）は、あとで valley_other_graphs の参照解（長い SA 960 本）の最良値で置き換える。
 
   python scripts/utils/make_ensemble_graphs.py [--k 15]
+  python scripts/utils/make_ensemble_graphs.py --start 16 --k 20 --no-gset   # 12/15:予測用の新しい 20 個(E2000s16〜s35)
 """
 
 from __future__ import annotations
@@ -30,15 +31,19 @@ GSET = ("G24", "G25", "G26")
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--k", type=int, default=15)
-    k = ap.parse_args().k
-    if not 1 <= k <= 100:
-        raise SystemExit("--k must be in [1, 100]")
+    ap.add_argument("--start", type=int, default=1, help="最初の番号(種は SEED + 番号)")
+    ap.add_argument("--no-gset", action="store_true", help="G24〜G26 を足さない")
+    a = ap.parse_args()
+    k, start = a.k, a.start
+    if not 1 <= k <= 100 or start < 1:
+        raise SystemExit("--k must be in [1, 100], --start >= 1")
+    gset = () if a.no_gset else GSET
     study = json.loads(STUDY.read_text(encoding="utf-8"))
-    names = [f"E{N}s{i}" for i in range(1, k + 1)]
-    clash = [nm for nm in (*names, *GSET) if nm in study]
+    names = [f"E{N}s{i}" for i in range(start, start + k)]
+    clash = [nm for nm in (*names, *gset) if nm in study]
     if clash:
         raise SystemExit(f"study.json に既にある（上書きしない）: {clash}")
-    for i, name in enumerate(names, start=1):
+    for i, name in enumerate(names, start=start):
         path = OUT / f"{name}.txt"
         if path.exists():
             raise SystemExit(f"{path} は既にある（上書きしない）")
@@ -47,7 +52,7 @@ def main() -> None:
         study[name] = {"kind": "random, G22 ensemble", "avg_degree": 2 * M / N, "weighted": False,
                        "path": f"input/degree/{name}.txt", "n": N, "edges": M, "seed": SEED + i,
                        "t_start": 2.0, "bks": 1, "bks_source": "placeholder; replaced by valley best"}
-    for g in GSET:
+    for g in gset:
         path = ROOT / "input" / f"{g}.txt"
         if not path.is_file():
             raise SystemExit(f"{path} がない（Stanford の G-set から取得する）")
@@ -55,7 +60,7 @@ def main() -> None:
                     "path": f"input/{g}.txt", "n": N, "edges": M, "t_start": 2.0, "bks": 1,
                     "bks_source": "placeholder; replaced by valley best"}
     STUDY.write_text(json.dumps(study, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"added {names + list(GSET)}")
+    print(f"added {names + list(gset)}")
 
 
 if __name__ == "__main__":
