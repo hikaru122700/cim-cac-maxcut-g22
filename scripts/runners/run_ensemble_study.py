@@ -7,7 +7,7 @@
   3. neighborhood_radius(近傍の大きさ、runs 本)
 CIM のパラメータは全グラフ G22 の値(--params)。12/11 の再検証で、問題ごとに調整しても近傍に入る割合は 5 ポイント以内しか変わらなかったため。
 
-  python scripts/runners/run_ensemble_study.py --params <params.json> [--pools 50] [--radius-runs 400] [--threads 10] [GRAPH ...]
+  python scripts/runners/run_ensemble_study.py --params <params.json> [--pools 50] [--radius-runs 400] [--threads 10] [--skip-radius] [GRAPH ...]
 """
 
 from __future__ import annotations
@@ -62,7 +62,7 @@ def one_graph(g: str, a: argparse.Namespace, env: dict) -> None:
         best = int(json.loads((ROOT / vrun / "summary.json").read_text(encoding="utf-8"))["results"]["ref"]["best_cut"])
         save_key(g, valley_run=vrun, valley_best_cut=best, bks=best, bks_source="max of 960 long SA (valley_other_graphs)",
                  cim_params_file=a.params)
-    if "radius_run" not in load()[g]:
+    if not a.skip_radius and "radius_run" not in load()[g]:
         run(["-m", "scripts.benchmarks.neighborhood_radius", "--reuse", load()[g]["valley_run"],
              "--runs", str(a.radius_runs), "--batch", str(a.batch)], env)
         nrun = newest("neighborhood_radius", f"v*_{g}_runs{a.radius_runs}")
@@ -78,6 +78,7 @@ def main() -> None:
     ap.add_argument("--radius-runs", type=int, default=400)
     ap.add_argument("--batch", type=int, default=400)
     ap.add_argument("--threads", type=int, default=10)
+    ap.add_argument("--skip-radius", action="store_true", help="手順 3(近傍の大きさ)を回さない。d の予測だけなら不要")
     a = ap.parse_args()
     if not (ROOT / a.params).is_file():
         raise SystemExit(f"params not found: {a.params}")
@@ -88,6 +89,9 @@ def main() -> None:
     bad = [g for g in graphs if g not in study]
     if bad:
         raise SystemExit(f"unknown graphs: {bad}")
+    no_params = [g for g in graphs if g not in json.loads((ROOT / a.params).read_text(encoding="utf-8"))]
+    if no_params:                                     # 無いと CIM の coupling が既定の −0.03 になる(12/15 に一度起きた)
+        raise SystemExit(f"graphs not in {a.params}: {no_params}")
     env = {"CIM_PARAMS_FILE": a.params, "NUMBA_NUM_THREADS": str(a.threads), "PYTHONIOENCODING": "utf-8"}
     log(f"graphs {graphs}")
     for g in graphs:
