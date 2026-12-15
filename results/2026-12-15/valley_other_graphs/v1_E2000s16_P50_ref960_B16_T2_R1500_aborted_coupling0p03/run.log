@@ -1,0 +1,2 @@
+E2000s16: n=2000 edges=19990 BKS=1; top eigenvalues [0.2707, 0.2684, 0.268]
+CIM: 1500 rounds, params {'kappa': 253.83145431791291, 'L': 0.027829145901910754, 'gamma': 7.2102623149028435, 'eta': 0.09184765832117335, 'bandwidth': 1640034004.7080789, 'photon_energy': 6.335180067425749e-20, 'dP_per_round': 1.553743564765986e-05, 'coupling': -0.03} (file results/2026-12-11/cim_params_ensemble/v1_g22_params/params.json)

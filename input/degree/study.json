@@ -422,8 +422,11 @@
   "edges": 19990,
   "seed": 20261227,
   "t_start": 2.0,
-  "bks": 1,
-  "bks_source": "placeholder; replaced by valley best"
+  "bks": 13343,
+  "bks_source": "max of 960 long SA (valley_other_graphs)",
+  "valley_run": "results/2026-12-15/valley_other_graphs/v2_E2000s16_P50_ref960_B16_T2_R1500",
+  "valley_best_cut": 13343,
+  "cim_params_file": "results/2026-12-15/cim_params_ensemble/v1_g22_params_E2000s16to35/params.json"
  },
  "E2000s17": {
   "kind": "random, G22 ensemble",
@@ -434,8 +437,11 @@
   "edges": 19990,
   "seed": 20261228,
   "t_start": 2.0,
-  "bks": 1,
-  "bks_source": "placeholder; replaced by valley best"
+  "bks": 13335,
+  "bks_source": "max of 960 long SA (valley_other_graphs)",
+  "valley_run": "results/2026-12-15/valley_other_graphs/v3_E2000s17_P50_ref960_B16_T2_R1500",
+  "valley_best_cut": 13335,
+  "cim_params_file": "results/2026-12-15/cim_params_ensemble/v1_g22_params_E2000s16to35/params.json"
  },
  "E2000s18": {
   "kind": "random, G22 ensemble",
@@ -446,8 +452,11 @@
   "edges": 19990,
   "seed": 20261229,
   "t_start": 2.0,
-  "bks": 1,
-  "bks_source": "placeholder; replaced by valley best"
+  "bks": 13335,
+  "bks_source": "max of 960 long SA (valley_other_graphs)",
+  "valley_run": "results/2026-12-15/valley_other_graphs/v4_E2000s18_P50_ref960_B16_T2_R1500",
+  "valley_best_cut": 13335,
+  "cim_params_file": "results/2026-12-15/cim_params_ensemble/v1_g22_params_E2000s16to35/params.json"
  },
  "E2000s19": {
   "kind": "random, G22 ensemble",
@@ -458,8 +467,11 @@
   "edges": 19990,
   "seed": 20261230,
   "t_start": 2.0,
-  "bks": 1,
-  "bks_source": "placeholder; replaced by valley best"
+  "bks": 13330,
+  "bks_source": "max of 960 long SA (valley_other_graphs)",
+  "valley_run": "results/2026-12-15/valley_other_graphs/v5_E2000s19_P50_ref960_B16_T2_R1500",
+  "valley_best_cut": 13330,
+  "cim_params_file": "results/2026-12-15/cim_params_ensemble/v1_g22_params_E2000s16to35/params.json"
  },
  "E2000s20": {
   "kind": "random, G22 ensemble",
@@ -470,8 +482,11 @@
   "edges": 19990,
   "seed": 20261231,
   "t_start": 2.0,
-  "bks": 1,
-  "bks_source": "placeholder; replaced by valley best"
+  "bks": 13343,
+  "bks_source": "max of 960 long SA (valley_other_graphs)",
+  "valley_run": "results/2026-12-15/valley_other_graphs/v6_E2000s20_P50_ref960_B16_T2_R1500",
+  "valley_best_cut": 13343,
+  "cim_params_file": "results/2026-12-15/cim_params_ensemble/v1_g22_params_E2000s16to35/params.json"
  },
  "E2000s21": {
   "kind": "random, G22 ensemble",
@@ -482,8 +497,11 @@
   "edges": 19990,
   "seed": 20261232,
   "t_start": 2.0,
-  "bks": 1,
-  "bks_source": "placeholder; replaced by valley best"
+  "bks": 13338,
+  "bks_source": "max of 960 long SA (valley_other_graphs)",
+  "valley_run": "results/2026-12-15/valley_other_graphs/v7_E2000s21_P50_ref960_B16_T2_R1500",
+  "valley_best_cut": 13338,
+  "cim_params_file": "results/2026-12-15/cim_params_ensemble/v1_g22_params_E2000s16to35/params.json"
  },
  "E2000s22": {
   "kind": "random, G22 ensemble",
@@ -494,8 +512,11 @@
   "edges": 19990,
   "seed": 20261233,
   "t_start": 2.0,
-  "bks": 1,
-  "bks_source": "placeholder; replaced by valley best"
+  "bks": 13341,
+  "bks_source": "max of 960 long SA (valley_other_graphs)",
+  "valley_run": "results/2026-12-15/valley_other_graphs/v8_E2000s22_P50_ref960_B16_T2_R1500",
+  "valley_best_cut": 13341,
+  "cim_params_file": "results/2026-12-15/cim_params_ensemble/v1_g22_params_E2000s16to35/params.json"
  },
  "E2000s23": {
   "kind": "random, G22 ensemble",
@@ -506,8 +527,11 @@
   "edges": 19990,
   "seed": 20261234,
   "t_start": 2.0,
-  "bks": 1,
-  "bks_source": "placeholder; replaced by valley best"
+  "bks": 13343,
+  "bks_source": "max of 960 long SA (valley_other_graphs)",
+  "valley_run": "results/2026-12-15/valley_other_graphs/v9_E2000s23_P50_ref960_B16_T2_R1500",
+  "valley_best_cut": 13343,
+  "cim_params_file": "results/2026-12-15/cim_params_ensemble/v1_g22_params_E2000s16to35/params.json"
  },
  "E2000s24": {
   "kind": "random, G22 ensemble",
@@ -518,8 +542,11 @@
   "edges": 19990,
   "seed": 20261235,
   "t_start": 2.0,
-  "bks": 1,
-  "bks_source": "placeholder; replaced by valley best"
+  "bks": 13328,
+  "bks_source": "max of 960 long SA (valley_other_graphs)",
+  "valley_run": "results/2026-12-15/valley_other_graphs/v10_E2000s24_P50_ref960_B16_T2_R1500",
+  "valley_best_cut": 13328,
+  "cim_params_file": "results/2026-12-15/cim_params_ensemble/v1_g22_params_E2000s16to35/params.json"
  },
  "E2000s25": {
   "kind": "random, G22 ensemble",
@@ -530,8 +557,11 @@
   "edges": 19990,
   "seed": 20261236,
   "t_start": 2.0,
-  "bks": 1,
-  "bks_source": "placeholder; replaced by valley best"
+  "bks": 13328,
+  "bks_source": "max of 960 long SA (valley_other_graphs)",
+  "valley_run": "results/2026-12-15/valley_other_graphs/v11_E2000s25_P50_ref960_B16_T2_R1500",
+  "valley_best_cut": 13328,
+  "cim_params_file": "results/2026-12-15/cim_params_ensemble/v1_g22_params_E2000s16to35/params.json"
  },
  "E2000s26": {
   "kind": "random, G22 ensemble",
@@ -542,8 +572,11 @@
   "edges": 19990,
   "seed": 20261237,
   "t_start": 2.0,
-  "bks": 1,
-  "bks_source": "placeholder; replaced by valley best"
+  "bks": 13344,
+  "bks_source": "max of 960 long SA (valley_other_graphs)",
+  "valley_run": "results/2026-12-15/valley_other_graphs/v12_E2000s26_P50_ref960_B16_T2_R1500",
+  "valley_best_cut": 13344,
+  "cim_params_file": "results/2026-12-15/cim_params_ensemble/v1_g22_params_E2000s16to35/params.json"
  },
  "E2000s27": {
   "kind": "random, G22 ensemble",
@@ -554,8 +587,11 @@
   "edges": 19990,
   "seed": 20261238,
   "t_start": 2.0,
-  "bks": 1,
-  "bks_source": "placeholder; replaced by valley best"
+  "bks": 13345,
+  "bks_source": "max of 960 long SA (valley_other_graphs)",
+  "valley_run": "results/2026-12-15/valley_other_graphs/v13_E2000s27_P50_ref960_B16_T2_R1500",
+  "valley_best_cut": 13345,
+  "cim_params_file": "results/2026-12-15/cim_params_ensemble/v1_g22_params_E2000s16to35/params.json"
  },
  "E2000s28": {
   "kind": "random, G22 ensemble",
@@ -566,8 +602,11 @@
   "edges": 19990,
   "seed": 20261239,
   "t_start": 2.0,
-  "bks": 1,
-  "bks_source": "placeholder; replaced by valley best"
+  "bks": 13331,
+  "bks_source": "max of 960 long SA (valley_other_graphs)",
+  "valley_run": "results/2026-12-15/valley_other_graphs/v14_E2000s28_P50_ref960_B16_T2_R1500",
+  "valley_best_cut": 13331,
+  "cim_params_file": "results/2026-12-15/cim_params_ensemble/v1_g22_params_E2000s16to35/params.json"
  },
  "E2000s29": {
   "kind": "random, G22 ensemble",
@@ -578,8 +617,11 @@
   "edges": 19990,
   "seed": 20261240,
   "t_start": 2.0,
-  "bks": 1,
-  "bks_source": "placeholder; replaced by valley best"
+  "bks": 13340,
+  "bks_source": "max of 960 long SA (valley_other_graphs)",
+  "valley_run": "results/2026-12-15/valley_other_graphs/v15_E2000s29_P50_ref960_B16_T2_R1500",
+  "valley_best_cut": 13340,
+  "cim_params_file": "results/2026-12-15/cim_params_ensemble/v1_g22_params_E2000s16to35/params.json"
  },
  "E2000s30": {
   "kind": "random, G22 ensemble",
@@ -590,8 +632,11 @@
   "edges": 19990,
   "seed": 20261241,
   "t_start": 2.0,
-  "bks": 1,
-  "bks_source": "placeholder; replaced by valley best"
+  "bks": 13339,
+  "bks_source": "max of 960 long SA (valley_other_graphs)",
+  "valley_run": "results/2026-12-15/valley_other_graphs/v16_E2000s30_P50_ref960_B16_T2_R1500",
+  "valley_best_cut": 13339,
+  "cim_params_file": "results/2026-12-15/cim_params_ensemble/v1_g22_params_E2000s16to35/params.json"
  },
  "E2000s31": {
   "kind": "random, G22 ensemble",
@@ -602,8 +647,11 @@
   "edges": 19990,
   "seed": 20261242,
   "t_start": 2.0,
-  "bks": 1,
-  "bks_source": "placeholder; replaced by valley best"
+  "bks": 13346,
+  "bks_source": "max of 960 long SA (valley_other_graphs)",
+  "valley_run": "results/2026-12-15/valley_other_graphs/v17_E2000s31_P50_ref960_B16_T2_R1500",
+  "valley_best_cut": 13346,
+  "cim_params_file": "results/2026-12-15/cim_params_ensemble/v1_g22_params_E2000s16to35/params.json"
  },
  "E2000s32": {
   "kind": "random, G22 ensemble",
@@ -614,8 +662,11 @@
   "edges": 19990,
   "seed": 20261243,
   "t_start": 2.0,
-  "bks": 1,
-  "bks_source": "placeholder; replaced by valley best"
+  "bks": 13341,
+  "bks_source": "max of 960 long SA (valley_other_graphs)",
+  "valley_run": "results/2026-12-15/valley_other_graphs/v18_E2000s32_P50_ref960_B16_T2_R1500",
+  "valley_best_cut": 13341,
+  "cim_params_file": "results/2026-12-15/cim_params_ensemble/v1_g22_params_E2000s16to35/params.json"
  },
  "E2000s33": {
   "kind": "random, G22 ensemble",
@@ -626,8 +677,11 @@
   "edges": 19990,
   "seed": 20261244,
   "t_start": 2.0,
-  "bks": 1,
-  "bks_source": "placeholder; replaced by valley best"
+  "bks": 13341,
+  "bks_source": "max of 960 long SA (valley_other_graphs)",
+  "valley_run": "results/2026-12-15/valley_other_graphs/v19_E2000s33_P50_ref960_B16_T2_R1500",
+  "valley_best_cut": 13341,
+  "cim_params_file": "results/2026-12-15/cim_params_ensemble/v1_g22_params_E2000s16to35/params.json"
  },
  "E2000s34": {
   "kind": "random, G22 ensemble",
@@ -638,8 +692,11 @@
   "edges": 19990,
   "seed": 20261245,
   "t_start": 2.0,
-  "bks": 1,
-  "bks_source": "placeholder; replaced by valley best"
+  "bks": 13329,
+  "bks_source": "max of 960 long SA (valley_other_graphs)",
+  "valley_run": "results/2026-12-15/valley_other_graphs/v20_E2000s34_P50_ref960_B16_T2_R1500",
+  "valley_best_cut": 13329,
+  "cim_params_file": "results/2026-12-15/cim_params_ensemble/v1_g22_params_E2000s16to35/params.json"
  },
  "E2000s35": {
   "kind": "random, G22 ensemble",
@@ -650,7 +707,10 @@
   "edges": 19990,
   "seed": 20261246,
   "t_start": 2.0,
-  "bks": 1,
-  "bks_source": "placeholder; replaced by valley best"
+  "bks": 13351,
+  "bks_source": "max of 960 long SA (valley_other_graphs)",
+  "valley_run": "results/2026-12-15/valley_other_graphs/v21_E2000s35_P50_ref960_B16_T2_R1500",
+  "valley_best_cut": 13351,
+  "cim_params_file": "results/2026-12-15/cim_params_ensemble/v1_g22_params_E2000s16to35/params.json"
  }
 }

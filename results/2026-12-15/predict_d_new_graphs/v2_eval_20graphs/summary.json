@@ -1,0 +1,359 @@
+{
+ "prereg": "results\\2026-12-15\\predict_d_new_graphs\\v1_prereg_k3\\prereg.json",
+ "rule": {
+  "written_at": "2026-12-15T08:46:07",
+  "train": "results\\2026-12-12\\ensemble_features\\v1_20graphs\\summary.json",
+  "train_graphs": [
+   "G22",
+   "G23",
+   "E2000s1",
+   "E2000s2",
+   "E2000s3",
+   "E2000s4",
+   "E2000s5",
+   "E2000s6",
+   "E2000s7",
+   "E2000s8",
+   "E2000s9",
+   "E2000s10",
+   "E2000s11",
+   "E2000s12",
+   "E2000s13",
+   "E2000s14",
+   "E2000s15",
+   "G24",
+   "G25",
+   "G26"
+  ],
+  "new_graphs": [
+   "E2000s16",
+   "E2000s17",
+   "E2000s18",
+   "E2000s19",
+   "E2000s20",
+   "E2000s21",
+   "E2000s22",
+   "E2000s23",
+   "E2000s24",
+   "E2000s25",
+   "E2000s26",
+   "E2000s27",
+   "E2000s28",
+   "E2000s29",
+   "E2000s30",
+   "E2000s31",
+   "E2000s32",
+   "E2000s33",
+   "E2000s34",
+   "E2000s35"
+  ],
+  "k": 3,
+  "predictor": "P3 = 最良解(SA 960 本の最良値の解、複数なら平均)の、-A の固有値の大きい上位 3 本への ||P s||^2 / N",
+  "target": "CIM 1500 周の解(上位 16 本 × 50 プール)の、最良解からの d の中央値",
+  "line": {
+   "a": 0.5373850118396215,
+   "b": -0.9276437386835602,
+   "train_mae": 0.0416658029698717,
+   "train_max_abs_resid": 0.2315315742231045
+  },
+  "baseline": {
+   "train_mean_d": 0.3212500035762787
+  },
+  "criteria": {
+   "primary": "新しい 20 グラフで Spearman ρ(P3, d) < 0、片側 p < 0.05",
+   "secondary": "予測 d̂ = a + b・P3 の平均絶対誤差が、train の d の平均で当てた場合の平均絶対誤差より小さい",
+   "explore_only": "k = 4 の値も出すが、判定には使わない"
+  },
+  "size_check": {
+   "graphs": [
+    "G55",
+    "G70",
+    "K2000"
+   ],
+   "note": "d は 11/30 に測り済み(予測ではない)。同じ直線から外れる量を、train の最大残差と比べる"
+  }
+ },
+ "rows": [
+  {
+   "graph": "E2000s16",
+   "n": 2000,
+   "arrays": "C:\\Users\\owner\\igarashi\\cim-cac-maxcut-g22\\results\\2026-12-15\\valley_other_graphs\\v2_E2000s16_P50_ref960_B16_T2_R1500\\raw.npz",
+   "n_refs": 87,
+   "cim_d_median": 0.2919999808073044,
+   "n_cim": 800,
+   "p3": 0.1333387165715493,
+   "p4": 0.14895455648673356,
+   "d_pred": 0.41369418628792193
+  },
+  {
+   "graph": "E2000s17",
+   "n": 2000,
+   "arrays": "C:\\Users\\owner\\igarashi\\cim-cac-maxcut-g22\\results\\2026-12-15\\valley_other_graphs\\v3_E2000s17_P50_ref960_B16_T2_R1500\\raw.npz",
+   "n_refs": 21,
+   "cim_d_median": 0.38625000417232513,
+   "n_cim": 800,
+   "p3": 0.2074554882482063,
+   "p4": 0.24943878923521168,
+   "d_pred": 0.344940227110632
+  },
+  {
+   "graph": "E2000s18",
+   "n": 2000,
+   "arrays": "C:\\Users\\owner\\igarashi\\cim-cac-maxcut-g22\\results\\2026-12-15\\valley_other_graphs\\v4_E2000s18_P50_ref960_B16_T2_R1500\\raw.npz",
+   "n_refs": 3,
+   "cim_d_median": 0.3619999885559082,
+   "n_cim": 800,
+   "p3": 0.1567937682097623,
+   "p4": 0.18424844256359882,
+   "d_pred": 0.39193625449523406
+  },
+  {
+   "graph": "E2000s19",
+   "n": 2000,
+   "arrays": "C:\\Users\\owner\\igarashi\\cim-cac-maxcut-g22\\results\\2026-12-15\\valley_other_graphs\\v5_E2000s19_P50_ref960_B16_T2_R1500\\raw.npz",
+   "n_refs": 19,
+   "cim_d_median": 0.3567500114440918,
+   "n_cim": 800,
+   "p3": 0.16934964919892842,
+   "p4": 0.2272441233307139,
+   "d_pred": 0.38028887011197815
+  },
+  {
+   "graph": "E2000s20",
+   "n": 2000,
+   "arrays": "C:\\Users\\owner\\igarashi\\cim-cac-maxcut-g22\\results\\2026-12-15\\valley_other_graphs\\v6_E2000s20_P50_ref960_B16_T2_R1500\\raw.npz",
+   "n_refs": 123,
+   "cim_d_median": 0.3109999895095825,
+   "n_cim": 800,
+   "p3": 0.1764675528633312,
+   "p4": 0.24819846765132947,
+   "d_pred": 0.37368599134514213
+  },
+  {
+   "graph": "E2000s21",
+   "n": 2000,
+   "arrays": "C:\\Users\\owner\\igarashi\\cim-cac-maxcut-g22\\results\\2026-12-15\\valley_other_graphs\\v7_E2000s21_P50_ref960_B16_T2_R1500\\raw.npz",
+   "n_refs": 32,
+   "cim_d_median": 0.2329999804496765,
+   "n_cim": 800,
+   "p3": 0.1127932197064143,
+   "p4": 0.16268649549002046,
+   "d_pred": 0.43275308781300714
+  },
+  {
+   "graph": "E2000s22",
+   "n": 2000,
+   "arrays": "C:\\Users\\owner\\igarashi\\cim-cac-maxcut-g22\\results\\2026-12-15\\valley_other_graphs\\v8_E2000s22_P50_ref960_B16_T2_R1500\\raw.npz",
+   "n_refs": 289,
+   "cim_d_median": 0.21649998426437378,
+   "n_cim": 800,
+   "p3": 0.3323342554968859,
+   "p4": 0.34262330251240836,
+   "d_pred": 0.22909722057787274
+  },
+  {
+   "graph": "E2000s23",
+   "n": 2000,
+   "arrays": "C:\\Users\\owner\\igarashi\\cim-cac-maxcut-g22\\results\\2026-12-15\\valley_other_graphs\\v9_E2000s23_P50_ref960_B16_T2_R1500\\raw.npz",
+   "n_refs": 1,
+   "cim_d_median": 0.164000004529953,
+   "n_cim": 800,
+   "p3": 0.2883317609309669,
+   "p4": 0.30532761758608046,
+   "d_pred": 0.2699158591484049
+  },
+  {
+   "graph": "E2000s24",
+   "n": 2000,
+   "arrays": "C:\\Users\\owner\\igarashi\\cim-cac-maxcut-g22\\results\\2026-12-15\\valley_other_graphs\\v10_E2000s24_P50_ref960_B16_T2_R1500\\raw.npz",
+   "n_refs": 16,
+   "cim_d_median": 0.48799997568130493,
+   "n_cim": 800,
+   "p3": 0.22397371207403385,
+   "p4": 0.22449264071665004,
+   "d_pred": 0.32961720020442953
+  },
+  {
+   "graph": "E2000s25",
+   "n": 2000,
+   "arrays": "C:\\Users\\owner\\igarashi\\cim-cac-maxcut-g22\\results\\2026-12-15\\valley_other_graphs\\v11_E2000s25_P50_ref960_B16_T2_R1500\\raw.npz",
+   "n_refs": 7,
+   "cim_d_median": 0.17399999499320984,
+   "n_cim": 800,
+   "p3": 0.33797612577982106,
+   "p4": 0.36017415108791545,
+   "d_pred": 0.22386357493544312
+  },
+  {
+   "graph": "E2000s26",
+   "n": 2000,
+   "arrays": "C:\\Users\\owner\\igarashi\\cim-cac-maxcut-g22\\results\\2026-12-15\\valley_other_graphs\\v12_E2000s26_P50_ref960_B16_T2_R1500\\raw.npz",
+   "n_refs": 7,
+   "cim_d_median": 0.16825000196695328,
+   "n_cim": 800,
+   "p3": 0.31531551794600815,
+   "p4": 0.3161358407874756,
+   "d_pred": 0.2448845459072433
+  },
+  {
+   "graph": "E2000s27",
+   "n": 2000,
+   "arrays": "C:\\Users\\owner\\igarashi\\cim-cac-maxcut-g22\\results\\2026-12-15\\valley_other_graphs\\v13_E2000s27_P50_ref960_B16_T2_R1500\\raw.npz",
+   "n_refs": 43,
+   "cim_d_median": 0.19550000131130219,
+   "n_cim": 800,
+   "p3": 0.22763403692245723,
+   "p4": 0.2590734048745044,
+   "d_pred": 0.3262217227772417
+  },
+  {
+   "graph": "E2000s28",
+   "n": 2000,
+   "arrays": "C:\\Users\\owner\\igarashi\\cim-cac-maxcut-g22\\results\\2026-12-15\\valley_other_graphs\\v14_E2000s28_P50_ref960_B16_T2_R1500\\raw.npz",
+   "n_refs": 6,
+   "cim_d_median": 0.3907500058412552,
+   "n_cim": 800,
+   "p3": 0.2541480155673468,
+   "p4": 0.28650651348421863,
+   "d_pred": 0.3016261964997203
+  },
+  {
+   "graph": "E2000s29",
+   "n": 2000,
+   "arrays": "C:\\Users\\owner\\igarashi\\cim-cac-maxcut-g22\\results\\2026-12-15\\valley_other_graphs\\v15_E2000s29_P50_ref960_B16_T2_R1500\\raw.npz",
+   "n_refs": 70,
+   "cim_d_median": 0.1420000195503235,
+   "n_cim": 800,
+   "p3": 0.2401363410779274,
+   "p4": 0.24388000242127358,
+   "d_pred": 0.31462403860830235
+  },
+  {
+   "graph": "E2000s30",
+   "n": 2000,
+   "arrays": "C:\\Users\\owner\\igarashi\\cim-cac-maxcut-g22\\results\\2026-12-15\\valley_other_graphs\\v16_E2000s30_P50_ref960_B16_T2_R1500\\raw.npz",
+   "n_refs": 30,
+   "cim_d_median": 0.26349999010562897,
+   "n_cim": 800,
+   "p3": 0.24943575830676984,
+   "p4": 0.2541433251161496,
+   "d_pred": 0.30599749244256064
+  },
+  {
+   "graph": "E2000s31",
+   "n": 2000,
+   "arrays": "C:\\Users\\owner\\igarashi\\cim-cac-maxcut-g22\\results\\2026-12-15\\valley_other_graphs\\v17_E2000s31_P50_ref960_B16_T2_R1500\\raw.npz",
+   "n_refs": 68,
+   "cim_d_median": 0.2524999976158142,
+   "n_cim": 800,
+   "p3": 0.20135147310154497,
+   "p4": 0.22383019707008167,
+   "d_pred": 0.350602578542262
+  },
+  {
+   "graph": "E2000s32",
+   "n": 2000,
+   "arrays": "C:\\Users\\owner\\igarashi\\cim-cac-maxcut-g22\\results\\2026-12-15\\valley_other_graphs\\v18_E2000s32_P50_ref960_B16_T2_R1500\\raw.npz",
+   "n_refs": 2,
+   "cim_d_median": 0.346000000834465,
+   "n_cim": 800,
+   "p3": 0.26665512376136463,
+   "p4": 0.2720934311443246,
+   "d_pred": 0.29002405589450175
+  },
+  {
+   "graph": "E2000s33",
+   "n": 2000,
+   "arrays": "C:\\Users\\owner\\igarashi\\cim-cac-maxcut-g22\\results\\2026-12-15\\valley_other_graphs\\v19_E2000s33_P50_ref960_B16_T2_R1500\\raw.npz",
+   "n_refs": 9,
+   "cim_d_median": 0.38499999046325684,
+   "n_cim": 800,
+   "p3": 0.2834516695583862,
+   "p4": 0.2859257685581772,
+   "d_pred": 0.27444284535438307
+  },
+  {
+   "graph": "E2000s34",
+   "n": 2000,
+   "arrays": "C:\\Users\\owner\\igarashi\\cim-cac-maxcut-g22\\results\\2026-12-15\\valley_other_graphs\\v20_E2000s34_P50_ref960_B16_T2_R1500\\raw.npz",
+   "n_refs": 4,
+   "cim_d_median": 0.2212499901652336,
+   "n_cim": 800,
+   "p3": 0.2327370019344278,
+   "p4": 0.25170195449540844,
+   "d_pred": 0.3214879892351659
+  },
+  {
+   "graph": "E2000s35",
+   "n": 2000,
+   "arrays": "C:\\Users\\owner\\igarashi\\cim-cac-maxcut-g22\\results\\2026-12-15\\valley_other_graphs\\v21_E2000s35_P50_ref960_B16_T2_R1500\\raw.npz",
+   "n_refs": 73,
+   "cim_d_median": 0.30550000071525574,
+   "n_cim": 800,
+   "p3": 0.2593947950360755,
+   "p4": 0.27266449164564305,
+   "d_pred": 0.29675905437730066
+  }
+ ],
+ "result": {
+  "n": 20,
+  "missing": [],
+  "primary": {
+   "rho": -0.35639097744360904,
+   "p_one_sided": 0.06149315540113441,
+   "pass": false
+  },
+  "secondary": {
+   "mae_line": 0.084544693761266,
+   "mae_mean": 0.0851625031232834,
+   "pass": true
+  },
+  "explore_k4": {
+   "rho": -0.30075187969924805,
+   "p_two_sided": 0.19757966317255538
+  }
+ },
+ "size_check": [
+  {
+   "graph": "G55",
+   "n": 5000,
+   "arrays": "C:\\Users\\owner\\igarashi\\cim-cac-maxcut-g22\\results\\2026-11-30\\valley_other_graphs\\v7_G55_P100_ref960_B1600_T0p5_R1500\\raw.npz",
+   "n_refs": 1,
+   "cim_d_median": 0.3471999913454056,
+   "n_cim": 1600,
+   "p3": 0.06305099922528602,
+   "p8": 0.10164443297164351,
+   "k_scaled": 8,
+   "d_pred": 0.4788961471905429,
+   "resid": -0.13169615584513733,
+   "within_train_max_resid": true
+  },
+  {
+   "graph": "G70",
+   "n": 10000,
+   "arrays": "C:\\Users\\owner\\igarashi\\cim-cac-maxcut-g22\\results\\2026-11-30\\valley_other_graphs\\v8_G70_P100_ref960_B1600_T0p5_R1500\\raw.npz",
+   "n_refs": 1,
+   "cim_d_median": 0.3913000226020813,
+   "n_cim": 1600,
+   "p3": 0.016970976924820216,
+   "p15": 0.05408691416560286,
+   "k_scaled": 15,
+   "d_pred": 0.5216419913559689,
+   "resid": -0.1303419687538876,
+   "within_train_max_resid": true
+  },
+  {
+   "graph": "K2000",
+   "n": 2000,
+   "arrays": "C:\\Users\\owner\\igarashi\\cim-cac-maxcut-g22\\results\\2026-11-30\\valley_other_graphs\\v9_K2000_P6_ref96_B400_T10_R1500\\raw.npz",
+   "n_refs": 1,
+   "cim_d_median": 0.3360000103712082,
+   "n_cim": 96,
+   "p3": 0.18905218957787104,
+   "k_scaled": 3,
+   "d_pred": 0.36201193189329206,
+   "resid": -0.02601192152208387,
+   "within_train_max_resid": true
+  }
+ ]
+}
