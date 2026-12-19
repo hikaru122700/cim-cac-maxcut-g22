@@ -54,7 +54,7 @@ def main() -> None:
                     ha="center", fontsize=12)
     ax.set_xticks(list(x), [r["graph"] for r in rows])
     ax.set_ylim(0, top * 1.35)
-    ax.set_ylabel("BKS とのずれ [%]")
+    ax.set_ylabel("gap [%]")
     ax.legend(loc="upper left", frameon=False)
     ax.tick_params(direction="in", which="both", top=True, right=True)
     fig.tight_layout()

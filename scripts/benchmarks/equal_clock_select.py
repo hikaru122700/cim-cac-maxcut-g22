@@ -12,6 +12,9 @@ CIM＋選別＋SA は valley_other_graphs(2026-11-30 v6〜v9)の値をそのま�
 SA だけの T0 は、ランダムな解に合う REF_T_START。組ごとの最良値を Mann–Whitney 両側で比べる。
 
   python scripts/benchmarks/equal_clock_select.py --graph G22 --pools 30
+
+12/14 の指摘で CIM 1 周を 100 クロックとする数え方を足した(--cim-clocks-per-round 100)。
+  SA だけ:各 (256 × 1500 × 100 / (16 N) + 5000) スイープ(G22・K2000 6200、G55 5480、G70 5240)。
 """
 
 from __future__ import annotations
@@ -60,8 +63,14 @@ def main() -> None:
     ap.add_argument("--graph", required=True, choices=tuple(RUNS))
     ap.add_argument("--pools", type=int, default=30)
     ap.add_argument("--batch", type=int, default=32)
+    ap.add_argument("--cim-clocks-per-round", type=int, default=0,
+                    help="CIM 1 周のクロック数。0 なら N(SA 1 スイープと同じ)")
     args = ap.parse_args()
     ctx = load_context(args.graph)
+    clk = args.cim_clocks_per_round or ctx.n
+    if clk < 1 or (CIM_K * CIM_ROUNDS * clk) % (TOP * ctx.n):
+        ap.error(f"CIM clocks are not a whole number of SA sweeps per run (N = {ctx.n})")
+    random_sweeps = CIM_K * CIM_ROUNDS * clk // (TOP * ctx.n) + SA_SWEEPS
     z = np.load(ROOT / RUNS[args.graph] / "raw.npz")
     n_pools = z["cim_all_cut"].shape[0]
     if z["cim_all_cut"].shape[1] != CIM_K or len(z["sa_cim_final_cut"]) != n_pools * TOP:
@@ -71,7 +80,8 @@ def main() -> None:
     root.mkdir(parents=True, exist_ok=True)
     nums = [int(q.name.split("_", 1)[0][1:]) for q in root.iterdir()
             if q.is_dir() and q.name.split("_", 1)[0][1:].isdigit()]
-    out = root / f"v{max(nums, default=0) + 1}_{ctx.name}_P{pools}"
+    tag = "" if clk == ctx.n else f"_clk{clk}"
+    out = root / f"v{max(nums, default=0) + 1}_{ctx.name}_P{pools}{tag}"
     out.mkdir()
 
     def log(msg: str) -> None:
@@ -87,7 +97,7 @@ def main() -> None:
     seeds = SEED_BASE + off + 100_000 + np.arange(m, dtype=np.int64)
     cuts = []
     for s in range(0, m, args.batch):
-        c, sg = simulate_sa_warm(ctx.n, ctx.edges, ctx.weights, init[s:s + args.batch], RANDOM_SWEEPS * ctx.n,
+        c, sg = simulate_sa_warm(ctx.n, ctx.edges, ctx.weights, init[s:s + args.batch], random_sweeps * ctx.n,
                                  t_start=REF_T_START[ctx.name], t_end=T_END, seeds=seeds[s:s + args.batch])
         c = np.asarray(c, np.float64)
         pm = np.where(np.asarray(sg) > 0, 1, -1).astype(np.int8)
@@ -103,8 +113,9 @@ def main() -> None:
         return {"mean": float(g.mean()), "ci95": float(1.96 * g.std(ddof=1) / np.sqrt(len(g))),
                 "median": float(np.median(g)), "bks_reached": int((g <= 0).sum())}
 
-    res = {"graph": ctx.name, "pools": pools, "clocks_per_N": CIM_K * CIM_ROUNDS + TOP * SA_SWEEPS,
-           "cim_select_sa": st(cim_best), "sa_only": st(rnd_best), "p": p, "random_sweeps": RANDOM_SWEEPS,
+    res = {"graph": ctx.name, "pools": pools, "cim_clocks_per_round": clk,
+           "clocks_per_N": CIM_K * CIM_ROUNDS * clk // ctx.n + TOP * SA_SWEEPS,
+           "cim_select_sa": st(cim_best), "sa_only": st(rnd_best), "p": p, "random_sweeps": random_sweeps,
            "random_t0": REF_T_START[ctx.name], "random_single_mean": float(gap(rnd, ctx.bks).mean()),
            "cim_single_mean": float(gap(z["sa_cim_final_cut"].reshape(n_pools, TOP)[:pools], ctx.bks).mean()),
            "source": RUNS[ctx.name], "seconds": round(time.perf_counter() - t0, 1)}

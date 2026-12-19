@@ -18,6 +18,10 @@
   T0 の選び方は両者に同じで、選んだ後の値は同じデータから出している。
 
   python scripts/benchmarks/equal_clock_sa.py --graph G55 --runs 128
+
+12/14 の指摘で CIM 1 周を 100 クロックとする数え方を足した(--cim-clocks-per-round 100)。
+  CIM 1500 周 = 1500 × 100 クロック = SA (1500 × 100 / N) スイープ分。SA だけは (1500 × 100 / N + S) スイープ。
+  CIM＋SA の側は同じ種なので、N クロックの run と同じ値になる。
 """
 
 from __future__ import annotations
@@ -82,16 +86,23 @@ def main() -> None:
     ap.add_argument("--graph", required=True, choices=GRAPHS)
     ap.add_argument("--runs", type=int, default=128)
     ap.add_argument("--batch", type=int, default=128)
+    ap.add_argument("--cim-clocks-per-round", type=int, default=0,
+                    help="CIM 1 周のクロック数。0 なら N(SA 1 スイープと同じ)")
     args = ap.parse_args()
     if not 16 <= args.runs <= 4096:
         ap.error("runs must be in [16, 4096]")
     ctx = load_context(args.graph)
+    clk = args.cim_clocks_per_round or ctx.n
+    if clk < 1 or (CIM_ROUNDS * clk) % ctx.n:
+        ap.error(f"CIM clocks {CIM_ROUNDS} x {clk} is not a whole number of SA sweeps (N = {ctx.n})")
+    cim_sweeps = CIM_ROUNDS * clk // ctx.n          # CIM 1500 周と同じクロック数の SA スイープ数
     off = GRAPH_OFFSET[ctx.name]
     root = ROOT / "results" / date.today().isoformat() / EXPERIMENT_KIND
     root.mkdir(parents=True, exist_ok=True)
     nums = [int(q.name.split("_", 1)[0][1:]) for q in root.iterdir()
             if q.is_dir() and q.name.split("_", 1)[0][1:].isdigit()]
-    out = root / f"v{max(nums, default=0) + 1}_{ctx.name}_runs{args.runs}_R{CIM_ROUNDS}"
+    tag = "" if clk == ctx.n else f"_clk{clk}"
+    out = root / f"v{max(nums, default=0) + 1}_{ctx.name}_runs{args.runs}_R{CIM_ROUNDS}{tag}"
     out.mkdir()
 
     def log(msg: str) -> None:
@@ -114,7 +125,7 @@ def main() -> None:
     rows, arrays = [], {"cim_cut": cim_cut}
     t_grid = [t_rand * f for f in T_FACTORS]
     for S in S_GRID:
-        clocks = (CIM_ROUNDS + S) * ctx.n
+        clocks = (cim_sweeps + S) * ctx.n
         by_t = {"cim_plus_sa": {}, "sa_only": {}}
         for ti, t in enumerate(t_grid):
             sd = S * 10_000 + ti * 1_000_000
@@ -123,7 +134,7 @@ def main() -> None:
             else:
                 g_cim = gap_pct(sa(ctx, cim, S, t, SEED_BASE["cim_sa"] + off + sd + np.arange(args.runs), args.batch),
                                 ctx.bks)
-            g_rand = gap_pct(sa(ctx, rand_init, CIM_ROUNDS + S, t, SEED_BASE["random"] + off + sd + np.arange(args.runs),
+            g_rand = gap_pct(sa(ctx, rand_init, cim_sweeps + S, t, SEED_BASE["random"] + off + sd + np.arange(args.runs),
                                 args.batch), ctx.bks)
             by_t["cim_plus_sa"][f"{t:g}"] = stat(g_cim)
             by_t["sa_only"][f"{t:g}"] = stat(g_rand)
@@ -132,15 +143,16 @@ def main() -> None:
             log(f"S={S} T0={t:g}: CIM+SA {g_cim.mean():.4f}% vs SA only {g_rand.mean():.4f}% "
                 f"({time.perf_counter() - t0:.0f}s)")
         best = {k: min(v, key=lambda t: v[t]["mean"]) for k, v in by_t.items()}
-        rows.append({"S": S, "clocks": clocks, "clocks_per_N": CIM_ROUNDS + S, "best_t0": best,
+        rows.append({"S": S, "clocks": clocks, "clocks_per_N": cim_sweeps + S, "best_t0": best,
                      "cim_plus_sa": by_t["cim_plus_sa"][best["cim_plus_sa"]],
                      "sa_only": by_t["sa_only"][best["sa_only"]], "by_t0": by_t})
-        log(f"S={S}: clocks/N {CIM_ROUNDS + S}: best CIM+SA {rows[-1]['cim_plus_sa']['mean']:.4f}% (T0 "
+        log(f"S={S}: clocks/N {cim_sweeps + S}: best CIM+SA {rows[-1]['cim_plus_sa']['mean']:.4f}% (T0 "
             f"{best['cim_plus_sa']}) vs SA only {rows[-1]['sa_only']['mean']:.4f}% (T0 {best['sa_only']})")
     res = {"graph": ctx.name, "n": ctx.n, "bks": float(ctx.bks), "runs": args.runs, "cim_rounds": CIM_ROUNDS,
            "cim_params": PARAMS[ctx.name]["CIM"], "cim_params_file": os.environ["CIM_PARAMS_FILE"],
            "t_ref": t_rand, "t0_grid": t_grid, "t_end": T_END,
-           "clock_model": "CIM 1 round = N clocks, SA 1 sweep = N clocks", "rows": rows,
+           "clock_model": f"CIM 1 round = {clk} clocks, SA 1 sweep = N clocks", "cim_clocks_per_round": clk,
+           "cim_sweeps_equiv": cim_sweeps, "rows": rows,
            "seconds": round(time.perf_counter() - t0, 1)}
     (out / "summary.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     np.savez_compressed(out / "raw.npz", **arrays)
