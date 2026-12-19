@@ -38,9 +38,23 @@
   \boldsymbol{c}(k+1) \approx e^{g_0(k)/2}\bigl(\sqrt{\eta}\,I + J\bigr)\boldsymbol{c}(k) + \text{雑音}
   \label{eq:cim_linear}
 \end{equation}
-になる．結合行列 $J$ の固有値を大きい順に $\mu_1\ge\mu_2\ge\cdots$，対応する固有ベクトルを $\boldsymbol{u}_1,\boldsymbol{u}_2,\ldots$ とすると，振幅の $\boldsymbol{u}_k$ 方向の成分は 1 周回ごとに $e^{g_0/2}(\sqrt{\eta}+\mu_k)$ 倍になる．したがって，この段階（本論文では発振前と呼ぶ）では，固有値の大きい固有ベクトルの成分ほど速く育つ．$J=\beta W$（$\beta<0$，$W$ は重み付きの隣接行列）なので，$J$ の最大固有値の固有ベクトルは $W$ の最小固有値の固有ベクトルにあたる．$W$ の最小固有値の固有ベクトルの符号は，カット値の大きい分割の近似として知られている\cite{trevisan2012}．
+になる．結合行列 $J$ の固有値を大きい順に $\mu_1\ge\mu_2\ge\cdots$，対応する固有ベクトルを $\boldsymbol{u}_1,\boldsymbol{u}_2,\ldots$ とすると，振幅の $\boldsymbol{u}_k$ 方向の成分は 1 周回ごとに $e^{g_0/2}(\sqrt{\eta}+\mu_k)$ 倍になる．したがって，この段階（本論文では発振前と呼ぶ）では，固有値の大きい固有ベクトルの成分ほど速く大きくなる．$J=\beta W$（$\beta<0$，$W$ は重み付きの隣接行列）なので，$J$ の最大固有値の固有ベクトルは $W$ の最小固有値の固有ベクトルにあたる．$W$ の最小固有値の固有ベクトルの符号は，カット値の大きい分割の近似として知られている\cite{trevisan2012}．
 
 ポンプ光が強くなり振幅が大きくなると，$\gamma x_i^2$ が無視できなくなり，利得が飽和して振幅は $+$ か $-$ の一定の大きさに分かれる（発振後）．本論文では，飽和の度合い $\gamma\,\overline{x_i^2}$（全パルスの平均）が初めて $0.01$ 以上になった周回を，発振前の終わり $k_{\mathrm{lin}}$ とする．
+
+\subsection{連続量の最適化と離散の最良解}\label{sec:cont_discrete}
+
+$J$ の固有ベクトル $\boldsymbol{u}_1,\dots,\boldsymbol{u}_N$ は正規直交なので，解 $\boldsymbol{s}$ は $\boldsymbol{s}=\sum_m a_m\boldsymbol{u}_m$（$a_m=\boldsymbol{u}_m\cdot\boldsymbol{s}$，$\sum_m a_m^2=N$）と書ける．$J=\beta W$（$\beta<0$）より，式\eqref{eq:cut}のカット値は
+\begin{equation}
+  C(\boldsymbol{s}) = \frac{1}{2}\sum_{(i,j)\in E} w_{ij} + \frac{1}{4|\beta|}\sum_{m=1}^{N} \mu_m a_m^2
+  \label{eq:cut_eig}
+\end{equation}
+となる．$s_i\in\{\pm1\}$ の制約を外し，$|\boldsymbol{x}|^2=N$ の実数のベクトル $\boldsymbol{x}$ でカット値を最大にする連続量の問題の最適解は $\sqrt{N}\boldsymbol{u}_1$ である．発振前の CIM は，振幅を固有値の大きい固有ベクトルの向きに大きくするので，この連続量の問題を解いているとみなせる．一方，$\pm1$ の解は $\boldsymbol{u}_1$ と同じ向きにはなれない．式\eqref{eq:cut_eig}から，カット値の大きい解ほど固有値の大きい固有ベクトルの成分 $a_m^2$ を多く持つが，どれだけ持つかは問題によって違う．そこで，解 $\boldsymbol{s}$ のうち $J$ の固有値の大きい上位 $k$ 個の固有ベクトルが占める割合
+\begin{equation}
+  b_k(\boldsymbol{s}) = \frac{1}{N}\sum_{m=1}^{k} (\boldsymbol{u}_m\cdot\boldsymbol{s})^2
+  \label{eq:bk}
+\end{equation}
+を用いる．ランダムな解では $b_k$ の期待値は $k/N$ である．最良解の $b_k$ が大きい問題では，連続量の問題の最適解の向きと離散の最良解の向きが近い．本論文では，最良解の $b_k$ を単に $b_k$ と書く．
 
 \section{焼きなまし法（SA）}
 

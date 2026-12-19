@@ -22,6 +22,8 @@ K2000 & 112 & 0.061 & 17.5 & 0.015 & $4.58\times10^{-5}$ & $-0.00399$ \\
 \end{tabular}
 \end{table}
 
+第\ref{sec:v12}節・第\ref{sec:size}節で作ったグラフの CIM のパラメータも，同じ方法で問題ごとに選んだ（リポジトリの \texttt{results/2026-12-06/cim\_tune/v2\_rounds1500\_degree/} と \texttt{results/2026-12-11/cim\_tune/v1\_rounds1500\_size/}）．第\ref{sec:ens20}節・第\ref{sec:predict}節の 40 個のグラフでは，G22 のパラメータをそのまま用いた．
+
 \chapter{実験の再現}\label{app:code}
 
 本研究のコードと結果は，GitHub のリポジトリ cim-cac-maxcut-g22 にある．各実験の出力は \texttt{results/<日付>/<実験の種類>/v<番号>\_<条件>/} に保存し，条件・乱数の種・結果の要約を各フォルダの \texttt{summary.json} と \texttt{RESULTS.md} に記録した．
